@@ -1,0 +1,299 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Anillos from "../components/Anillos.astro";
+import TarjetaEdicion from "../components/TarjetaEdicion.astro";
+import { edicionesVigentes } from "../lib/ediciones";
+import { sitio } from "../lib/sitio";
+
+const proximas = (await edicionesVigentes()).slice(0, 4);
+const equipo = (await getCollection("equipo", (m) => m.data.sanitario)).sort((a, b) => a.data.orden - b.data.orden);
+---
+
+<Base
+  title="Mindfulness y psicología en Valencia · Metta Centre"
+  description="Centro de mindfulness y psicología clínica en Benimaclet (Valencia). Cursos MBCT y MSC, retiros y terapia. Tel. 630 173 362."
+>
+  <section class="hero">
+    <Anillos tamano={720} class="hero__ondas" />
+    <div class="contenedor hero__contenido">
+      <span class="eti">{sitio.direccion.barrio} · Valencia · desde {sitio.fundacion}</span>
+      <h1>Mindfulness y psicología en Valencia</h1>
+      <p class="entradilla">
+        Cursos de meditación, retiros y terapia con psicólogas y psicólogos sanitarios. <em>Metta</em> significa
+        «bondad amorosa»: es lo que venimos a practicar.
+      </p>
+      <div class="fila">
+        <a class="btn btn--principal" href="/cursos-mindfulness-valencia/">Ver próximos cursos</a>
+        <a class="btn btn--secundario" href="/psicologia-clinica-valencia/">Pedir cita de psicología</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--blanca">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <span class="eti">Agenda</span>
+        <h2>Próximas fechas</h2>
+      </div>
+      <div class="rejilla rejilla--2">
+        {proximas.map((e) => <TarjetaEdicion edicion={e} />)}
+      </div>
+      <p class="mas"><a href="/cursos-mindfulness-valencia/">Ver todos los cursos y cuál encaja contigo →</a></p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <h2>Dos formas de empezar</h2>
+      </div>
+      <div class="rejilla rejilla--2">
+        <a class="tarjeta camino aparece" href="/cursos-mindfulness-valencia/">
+          <span class="eti">En grupo</span>
+          <h3>Aprender mindfulness</h3>
+          <p>
+            Cursos de iniciación, los programas oficiales MBCT y MSC, retiros y un grupo de meditación cada jueves.
+            Presencial y en línea.
+          </p>
+          <span class="camino__ir">Ver cursos →</span>
+        </a>
+        <a class="tarjeta camino aparece" href="/psicologia-clinica-valencia/">
+          <span class="eti">A solas</span>
+          <h3>Hablar con una psicóloga</h3>
+          <p>
+            Terapia para adultos, jóvenes y parejas, con enfoque cognitivo-conductual, mindfulness y compasión.
+            Sesiones de una hora, en consulta o en línea.
+          </p>
+          <span class="camino__ir">Ver psicología →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--blanca">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <span class="eti">Quiénes somos</span>
+        <h2>Personas con nombre y titulación</h2>
+        <p class="entradilla">
+          Metta Centre lo fundó en {sitio.fundacion} Amparo Pérez Das, psicóloga clínica con consulta desde 1992.
+        </p>
+      </div>
+      <ul class="equipo">
+        {
+          equipo.map((m) => (
+            <li class="aparece">
+              <a href={`/equipo-profesional/${m.id}/`}>
+                <Image src={m.data.foto} alt="" width={176} height={176} class="equipo__foto" />
+                <strong>{m.data.nombre}</strong>
+              </a>
+              <span class="nota">{m.data.cargo}</span>
+              {m.data.especialidad && <span class="nota">{m.data.especialidad}</span>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="rejilla rejilla--2">
+        <figure class="cita aparece">
+          <blockquote>
+            «Este curso ha sido un punto de inflexión. Ha sido increíble sentir que puedo perdonarme y empezar a
+            relacionarme de otra manera conmigo misma.»
+          </blockquote>
+          <figcaption class="eti">Participante de Mindfulness y autocompasión, 2022</figcaption>
+        </figure>
+        <figure class="cita aparece">
+          <blockquote>«Venía buscando algo que diera sentido a mi cuidado emocional y ha superado mis expectativas.»</blockquote>
+          <figcaption class="eti">Participante de MBCT, 2024</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion llegar">
+    <div class="contenedor rejilla rejilla--2">
+      <div>
+        <span class="eti">Cómo llegar</span>
+        <h2>Un piso en {sitio.direccion.barrio}</h2>
+        <address>
+          {sitio.direccion.calle}<br />
+          {sitio.direccion.cp} {sitio.direccion.ciudad}
+        </address>
+        <p class="nota">{sitio.direccion.timbre}</p>
+        <div class="fila">
+          <a class="btn btn--principal" href={sitio.direccion.mapa} rel="noopener">Abrir en el mapa</a>
+          <a class="btn btn--secundario" href="/contacto/">Contacto</a>
+        </div>
+      </div>
+      <div>
+        <span class="eti">Hablar con nosotras</span>
+        <ul class="canales">
+          <li><a href={`tel:${sitio.telefonoE164}`}>{sitio.telefono}</a><span class="nota">Teléfono</span></li>
+          <li><a href={sitio.whatsapp} rel="noopener">WhatsApp</a><span class="nota">Mensaje directo</span></li>
+          <li><a href={`mailto:${sitio.email}`}>{sitio.email}</a><span class="nota">Correo</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(64px, 11vw, 136px);
+  }
+  .hero__contenido {
+    position: relative;
+  }
+  .hero h1 {
+    max-width: 13ch;
+    margin: 20px 0 24px;
+    font-size: clamp(2.6rem, 7.4vw, 5.25rem);
+  }
+  .hero .entradilla {
+    margin-bottom: 32px;
+  }
+  .hero :global(.hero__ondas) {
+    position: absolute;
+    right: -200px;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--lavanda);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero :global(.hero__ondas circle) {
+      transform-origin: center;
+      animation: respira 9s ease-in-out infinite;
+    }
+    .hero :global(.hero__ondas circle:nth-child(2)) {
+      animation-delay: 0.5s;
+    }
+    .hero :global(.hero__ondas circle:nth-child(3)) {
+      animation-delay: 1s;
+    }
+    .hero :global(.hero__ondas circle:nth-child(4)) {
+      animation-delay: 1.5s;
+    }
+  }
+  @keyframes respira {
+    0%,
+    100% {
+      transform: scale(0.97);
+    }
+    50% {
+      transform: scale(1.03);
+    }
+  }
+  @media (max-width: 760px) {
+    .hero :global(.hero__ondas) {
+      right: -420px;
+      opacity: 0.45;
+    }
+  }
+  .mas {
+    margin: 28px 0 0;
+    font-weight: 700;
+  }
+  .camino {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--carbon);
+    text-decoration: none;
+    transition: border-color var(--rapido) var(--curva);
+  }
+  .camino:hover {
+    border-color: var(--oliva);
+    color: var(--carbon);
+  }
+  .camino p {
+    margin: 0;
+  }
+  .camino__ir {
+    margin-top: auto;
+    padding-top: 8px;
+    font-weight: 700;
+    color: var(--oliva);
+  }
+  .equipo {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 32px 24px;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+  .equipo li {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .equipo a {
+    color: var(--carbon);
+    text-decoration: none;
+    font-size: 1.1rem;
+  }
+  .equipo a:hover strong {
+    text-decoration: underline;
+  }
+  .equipo :global(.equipo__foto) {
+    width: 136px;
+    height: 136px;
+    border-radius: 50%;
+    object-fit: cover;
+    filter: grayscale(1);
+    background: var(--piedra);
+    margin-bottom: 14px;
+  }
+  .cita {
+    margin: 0;
+    padding-left: 24px;
+    border-left: 2px solid var(--lavanda);
+  }
+  .cita blockquote {
+    margin: 0 0 14px;
+    font: 500 clamp(1.3rem, 2.4vw, 1.65rem) / 1.32 var(--serif);
+    max-width: 30ch;
+  }
+  .llegar h2 {
+    margin: 12px 0 18px;
+  }
+  .llegar address {
+    font-style: normal;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+  .llegar .fila {
+    margin-top: 24px;
+  }
+  .canales {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+  }
+  .canales li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--piedra);
+    margin: 0;
+    max-width: none;
+  }
+  .canales a {
+    font: 500 clamp(1.2rem, 2.4vw, 1.5rem) / 1.2 var(--serif);
+    color: var(--carbon);
+    overflow-wrap: anywhere;
+  }
+</style>

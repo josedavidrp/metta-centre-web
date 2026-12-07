@@ -1,0 +1,144 @@
+---
+import Base from "../layouts/Base.astro";
+import Formulario from "../components/Formulario.astro";
+import { sitio } from "../lib/sitio";
+---
+
+<Base
+  title="Contacto y cómo llegar · Metta Centre Valencia"
+  description="Escríbenos desde el formulario, por WhatsApp o al 630 173 362. C/ La Guardia Civil, 23, Benimaclet (46020 Valencia). Dirección, timbre y mapa."
+>
+  <section class="seccion">
+    <div class="contenedor">
+      <span class="eti">Contacto</span>
+      <h1>Plantéanos tus dudas</h1>
+      <p class="entradilla">Pídenos información, pregunta por un curso o pide cita. Elige el canal que te resulte más cómodo, o usa el <a href="#escribir">formulario</a>.</p>
+
+      <ul class="canales">
+        <li>
+          <span class="eti">Teléfono</span>
+          <a href={`tel:${sitio.telefonoE164}`}>{sitio.telefono}</a>
+        </li>
+        <li>
+          <span class="eti">WhatsApp</span>
+          <a href={sitio.whatsapp} rel="noopener">Escribir un mensaje</a>
+        </li>
+        <li>
+          <span class="eti">Correo</span>
+          <a href={`mailto:${sitio.email}`}>{sitio.email}</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion escribir" id="escribir">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <span class="eti">Formulario</span>
+        <h2>O escríbenos desde aquí</h2>
+      </div>
+      <Formulario accion="/api/contacto/" enviar="Enviar mensaje" id="contacto" destinoDemo="/mensaje-recibido/">
+        <div class="campo">
+          <label for="contacto-motivo">¿Sobre qué nos escribes?</label>
+          <select id="contacto-motivo" name="motivo" required aria-describedby="contacto-motivo-error">
+            <option value="">Elige una opción</option>
+            <option value="cursos">Cursos de mindfulness</option>
+            <option value="retiros">Retiros</option>
+            <option value="psicologia">Psicología: pedir cita o información</option>
+            <option value="otro">Otra consulta</option>
+          </select>
+          <p class="campo__error" id="contacto-motivo-error" data-error="motivo"></p>
+        </div>
+        <div class="campo">
+          <label for="contacto-nombre">Nombre</label>
+          <input type="text" id="contacto-nombre" name="nombre" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="contacto-nombre-error" />
+          <p class="campo__error" id="contacto-nombre-error" data-error="nombre"></p>
+        </div>
+        <div class="campo">
+          <label for="contacto-email">Correo electrónico</label>
+          <input type="email" id="contacto-email" name="email" autocomplete="email" required maxlength="160" aria-describedby="contacto-email-error" />
+          <p class="campo__error" id="contacto-email-error" data-error="email"></p>
+        </div>
+        <div class="campo">
+          <label for="contacto-telefono">
+            Teléfono <span class="campo__opcional">(opcional)</span>
+          </label>
+          <input type="tel" id="contacto-telefono" name="telefono" autocomplete="tel" maxlength="30" aria-describedby="contacto-telefono-error" />
+          <p class="campo__error" id="contacto-telefono-error" data-error="telefono"></p>
+        </div>
+        <div class="campo">
+          <label for="contacto-mensaje">Mensaje</label>
+          <p class="campo__ayuda" id="contacto-mensaje-ayuda">
+            Con unas líneas basta. No hace falta que nos cuentes aquí detalles de salud: eso mejor en persona o por teléfono.
+          </p>
+          <textarea id="contacto-mensaje" name="mensaje" required minlength="5" maxlength="4000" rows="6" aria-describedby="contacto-mensaje-ayuda contacto-mensaje-error" />
+          <p class="campo__error" id="contacto-mensaje-error" data-error="mensaje"></p>
+        </div>
+      </Formulario>
+    </div>
+  </section>
+
+  <section class="seccion seccion--blanca">
+    <div class="contenedor rejilla rejilla--2">
+      <div>
+        <span class="eti">Dónde estamos</span>
+        <h2>{sitio.direccion.barrio}, Valencia</h2>
+        <address>
+          {sitio.direccion.calle}<br />
+          {sitio.direccion.cp} {sitio.direccion.ciudad}
+        </address>
+        <a class="btn btn--principal" href={sitio.direccion.mapa} rel="noopener">Abrir en el mapa</a>
+      </div>
+      <div>
+        <span class="eti">Al llegar</span>
+        <h2>Dos timbres</h2>
+        <p>
+          Hay que llamar dos veces: en el primer portero, al <strong>301</strong>; en el segundo, al
+          <strong>01</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 {
+    margin: 16px 0 20px;
+  }
+  h2 {
+    margin: 12px 0 16px;
+  }
+  .canales {
+    list-style: none;
+    padding: 0;
+    margin: 40px 0 0;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+  .canales li {
+    margin: 0;
+    padding: 24px;
+    background: var(--blanco);
+    border: 1px solid var(--piedra);
+    border-radius: var(--radio);
+    display: grid;
+    gap: 12px;
+  }
+  .canales a {
+    font: 500 clamp(1.3rem, 2.6vw, 1.6rem) / 1.2 var(--serif);
+    color: var(--carbon);
+    overflow-wrap: anywhere;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .escribir {
+    background: var(--niebla);
+  }
+  address {
+    font-style: normal;
+    font-size: 1.2rem;
+    margin-bottom: 24px;
+  }
+</style>

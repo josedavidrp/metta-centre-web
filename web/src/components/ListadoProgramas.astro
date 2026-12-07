@@ -1,0 +1,158 @@
+---
+/** Hub de cursos o de retiros: próximas fechas, lista de programas y tabla comparativa. */
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import TarjetaEdicion from "./TarjetaEdicion.astro";
+import { edicionesVigentes, fechaCorta, proximaFecha, rutaPrograma } from "../lib/ediciones";
+
+interface Props {
+  tipo: "cursos" | "retiros";
+  title: string;
+  description: string;
+  h1: string;
+  entradilla: string;
+}
+const { tipo, title, description, h1, entradilla } = Astro.props;
+const esRetiro = tipo === "retiros";
+
+const programas = (await getCollection("programas", (p) => (p.data.tipo === "retiro") === esRetiro)).sort(
+  (a, b) => a.data.orden - b.data.orden,
+);
+const ids = new Set(programas.map((p) => p.id));
+const vigentes = (await edicionesVigentes()).filter((e) => ids.has(e.data.programa.id));
+const proximaDe = (id: string) => vigentes.find((e) => e.data.programa.id === id);
+---
+
+<Base title={title} description={description}>
+  <section class="seccion">
+    <div class="contenedor">
+      <span class="eti">{esRetiro ? "Retiros" : "Cursos"}</span>
+      <h1>{h1}</h1>
+      <p class="entradilla">{entradilla}</p>
+    </div>
+  </section>
+
+  <section class="seccion seccion--blanca" id="proximas">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <h2>Próximas fechas</h2>
+      </div>
+      {
+        vigentes.length > 0 ? (
+          <div class="rejilla rejilla--2">
+            {vigentes.map((e) => (
+              <TarjetaEdicion edicion={e} />
+            ))}
+          </div>
+        ) : (
+          <p>Ahora mismo no hay fechas convocadas. <a href="/contacto/">Escríbenos</a> y te avisamos.</p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="seccion" id="comparar">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <span class="eti">Comparar</span>
+        <h2>{esRetiro ? "Dos formatos de retiro" : "¿Qué curso es para mí?"}</h2>
+      </div>
+      <div class="tabla" role="region" aria-label="Comparativa" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{esRetiro ? "Retiro" : "Curso"}</th>
+              <th scope="col">Te encaja si…</th>
+              <th scope="col">Duración</th>
+              <th scope="col">Próxima fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              programas.map((p) => {
+                const ed = proximaDe(p.id);
+                return (
+                  <tr>
+                    <th scope="row">
+                      <a href={rutaPrograma(p)}>{p.data.titulo}</a>
+                      {p.data.sigla && <span class="sigla">{p.data.sigla}</span>}
+                    </th>
+                    <td>{p.data.paraQuien[0]}</td>
+                    <td>{p.data.duracion}</td>
+                    <td>
+                      {p.data.permanente
+                        ? p.data.permanente.horario
+                        : ed
+                          ? fechaCorta(proximaFecha(ed))
+                          : "Sin fecha todavía"}
+                    </td>
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+      {
+        !esRetiro && (
+          <p class="nota ayuda">
+            ¿Dudas entre dos? <a href="/contacto/">Cuéntanos tu caso</a> y te orientamos.
+          </p>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 {
+    margin: 16px 0 20px;
+    max-width: 18ch;
+  }
+  .tabla {
+    overflow-x: auto;
+    border: 1px solid var(--piedra);
+    border-radius: var(--radio);
+    background: var(--blanco);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 680px;
+    font-size: 1rem;
+  }
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--piedra);
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  thead th {
+    font: 500 0.75rem/1.3 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gris);
+    background: var(--papel);
+  }
+  tbody th {
+    font: 500 1.2rem/1.25 var(--serif);
+    min-width: 220px;
+  }
+  tbody th a {
+    color: var(--carbon);
+  }
+  .sigla {
+    display: block;
+    margin-top: 6px;
+    font: 500 0.72rem/1 var(--mono);
+    letter-spacing: 0.1em;
+    color: var(--lavanda-prof);
+  }
+  .ayuda {
+    margin-top: 18px;
+  }
+</style>

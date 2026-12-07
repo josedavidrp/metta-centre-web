@@ -1,0 +1,444 @@
+/* Tokens del brandbook (brandbook/index.html). */
+:root {
+  --carbon: #393938;
+  --oliva: #4f513a;
+  --oliva-hover: #3d3f2c;
+  --papel: #f6f4ee;
+  --blanco: #ffffff;
+  --piedra: #e8e4d9;
+  --gris: #66665f;
+  --lavanda: #9d9bcc;
+  --niebla: #ededf7;
+  --lavanda-prof: #56538f;
+  --error: #9b3524;
+
+  --serif: var(--font-fraunces), Georgia, serif;
+  --sans: var(--font-mulish), system-ui, sans-serif;
+  --mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --radio: 12px;
+  --medida: 66ch;
+  --ancho: 1120px;
+  --margen: clamp(20px, 4vw, 32px);
+  --seccion: clamp(56px, 9vw, 112px);
+  --rapido: 180ms;
+  --curva: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--carbon);
+  font: 400 1.125rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.375rem, 6vw, 4rem);
+}
+h2 {
+  font-size: clamp(1.8125rem, 3.6vw, 2.625rem);
+}
+h3 {
+  font-size: clamp(1.4375rem, 2.2vw, 1.6875rem);
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1em;
+}
+p,
+li {
+  max-width: var(--medida);
+  text-wrap: pretty;
+}
+ul,
+ol {
+  padding-left: 1.2em;
+}
+li + li {
+  margin-top: 0.35em;
+}
+
+a {
+  color: var(--oliva);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--oliva-hover);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lavanda-prof);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.contenedor {
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.seccion {
+  padding-block: var(--seccion);
+}
+.seccion + .seccion {
+  border-top: 1px solid var(--piedra);
+}
+.seccion--blanca {
+  background: var(--blanco);
+}
+
+.eti {
+  font: 500 0.78rem/1.3 var(--mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.entradilla {
+  font-size: clamp(1.2rem, 2vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--gris);
+  max-width: 56ch;
+}
+
+.nota {
+  font-size: 0.95rem;
+  color: var(--gris);
+}
+
+.cabecera-seccion {
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.cabecera-seccion h2 {
+  margin: 12px 0 14px;
+}
+
+/* Botones: mínimo 48 px de alto, un principal por pantalla. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1.5px solid var(--oliva);
+  font: 700 1rem/1.1 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--rapido) var(--curva),
+    color var(--rapido) var(--curva),
+    transform var(--rapido) var(--curva);
+}
+.btn--principal {
+  background: var(--oliva);
+  color: var(--blanco);
+}
+.btn--principal:hover {
+  background: var(--oliva-hover);
+  border-color: var(--oliva-hover);
+  color: var(--blanco);
+}
+.btn--secundario {
+  background: transparent;
+  color: var(--oliva);
+}
+.btn--secundario:hover {
+  background: var(--oliva);
+  color: var(--blanco);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.rejilla {
+  display: grid;
+  gap: 20px;
+}
+.rejilla--2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+.rejilla--3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.tarjeta {
+  background: var(--blanco);
+  border: 1px solid var(--piedra);
+  border-radius: var(--radio);
+  padding: clamp(20px, 3vw, 28px);
+}
+
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font: 500 0.75rem/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--niebla);
+  color: var(--lavanda-prof);
+}
+.estado::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.estado--cerrada,
+.estado--completa,
+.estado--en-curso {
+  background: var(--piedra);
+  color: var(--carbon);
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 18px;
+  margin: 0;
+}
+.datos dt {
+  font: 500 0.75rem/1.9 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+.datos dd {
+  margin: 0;
+}
+
+.prosa > * + * {
+  margin-top: 1em;
+}
+.prosa h2 {
+  margin-top: 1.6em;
+}
+.prosa h3 {
+  margin-top: 1.4em;
+}
+
+.salto {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 100;
+  background: var(--carbon);
+  color: var(--papel);
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+.salto:focus {
+  top: 12px;
+  color: var(--papel);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Entrada al hacer scroll: sólo opacidad y 10 px, una vez, y sólo si el navegador lo soporta. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .aparece {
+      animation: aparece linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    @keyframes aparece {
+      from {
+        opacity: 0;
+        translate: 0 10px;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* ── Formularios ─────────────────────────────────────────── */
+.formulario {
+  display: grid;
+  gap: 22px;
+  max-width: 620px;
+}
+.campo {
+  display: grid;
+  gap: 6px;
+}
+.campo > label,
+.campo legend {
+  font-weight: 700;
+}
+.campo__opcional {
+  font-weight: 400;
+  color: var(--gris);
+}
+.campo__ayuda {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--gris);
+}
+.campo input:not([type="checkbox"], [type="radio"]),
+.campo select,
+.campo textarea {
+  font: inherit;
+  color: var(--carbon);
+  background: var(--blanco);
+  border: 1.5px solid var(--gris);
+  border-radius: 8px;
+  padding: 12px 14px;
+  min-height: 52px;
+  width: 100%;
+}
+.campo textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+.campo :is(input, select, textarea):focus-visible {
+  outline: 3px solid var(--lavanda-prof);
+  outline-offset: 2px;
+}
+.campo :is(input, select, textarea)[aria-invalid="true"],
+.campo :is(input, select, textarea):user-invalid {
+  border-color: var(--error);
+}
+.campo__error {
+  margin: 0;
+  color: var(--error);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.campo__error:empty {
+  display: none;
+}
+fieldset.campo {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+fieldset.campo legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+.campo--casilla,
+.opcion {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  align-items: start;
+}
+.campo--casilla > label,
+.opcion > label {
+  font-weight: 400;
+  padding: 10px 0;
+  min-height: 44px;
+}
+.campo--casilla input,
+.opcion input {
+  width: 24px;
+  height: 24px;
+  margin: 10px 0 0;
+  accent-color: var(--oliva);
+}
+.campo--casilla .campo__error {
+  grid-column: 1 / -1;
+}
+.formulario__trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.formulario__aviso {
+  padding: 16px 18px;
+  border: 1.5px solid var(--error);
+  border-radius: 8px;
+  background: var(--blanco);
+  color: var(--error);
+  font-weight: 700;
+}
+.formulario__legal {
+  margin: -10px 0 0;
+  font-size: 0.9rem;
+  color: var(--gris);
+}
+.formulario__pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+}
+.formulario__pie .nota {
+  margin: 0;
+}
+.formulario button[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}

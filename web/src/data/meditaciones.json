@@ -1,0 +1,583 @@
+[
+  {
+    "titulo": "Anclajes al momento presente",
+    "pistas": [
+      {
+        "titulo": "Meditación de la mañana",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-de-la-manana.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "18:19"
+      },
+      {
+        "titulo": "Respiración en el cuerpo",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2020/03/2.-La-respiración-en-el-cuerpo.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "14:23"
+      },
+      {
+        "titulo": "Meditación de las nubes",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2020/03/Meditación-de-las-nubes.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "12:48"
+      },
+      {
+        "titulo": "Respiración consciente",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2020/03/Respirac-Consciente.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "9:43"
+      },
+      {
+        "titulo": "Meditación del sonido",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2020/12/Meditación-del-sonido.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "16:38"
+      },
+      {
+        "titulo": "Cultivando la paz interior",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditación-Cultivando-la-paz-interior.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "23:27"
+      },
+      {
+        "titulo": "Conectar con nuestra calma interior",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Conectar-con-nuestra-calma-interior.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:10"
+      },
+      {
+        "titulo": "Atención en la respiración",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Atencion-en-la-respiracion.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "26:35"
+      },
+      {
+        "titulo": "Meditación en la respiración con gratitud",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-en-la-respiracion-con-gratitud.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:49"
+      },
+      {
+        "titulo": "Meditación de las olas",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-de-las-olas.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "25:28"
+      },
+      {
+        "titulo": "Anclajes y campo abierto",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Anclajes-y-campo-abierto.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:45"
+      },
+      {
+        "titulo": "Meditación de la mente pensante",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-de-la-mente-pensante.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:27"
+      },
+      {
+        "titulo": "Meditación del sonido",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-del-sonido.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "29:31"
+      },
+      {
+        "titulo": "Meditación sentados",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-sentados.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:50"
+      },
+      {
+        "titulo": "Meditación Caminando",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-Caminando.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "23:32"
+      },
+      {
+        "titulo": "Ejercicios conscientes y Anclajes",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Ejercicios-conscientes-y-Anclajes.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "26:05"
+      },
+      {
+        "titulo": "Anclajes y conciencia sin elección",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Anclajes-y-conciencia-sin-eleccion.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:09"
+      },
+      {
+        "titulo": "Sintiendo el silencio",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Sintiendo-el-silencio.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:12"
+      },
+      {
+        "titulo": "Meditación caminando con gratitud",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-caminando-con-gratitud.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:15"
+      },
+      {
+        "titulo": "Atención al presente",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Atencion-al-presente.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:13"
+      },
+      {
+        "titulo": "Saboreando la vida",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Saboreando-la-vida.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "31:27"
+      }
+    ]
+  },
+  {
+    "titulo": "Compasión",
+    "pistas": [
+      {
+        "titulo": "Escaner coporal con compasión",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2020/12/Día-2.6.-Escáner-corporal-con-compasión.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "36:24"
+      },
+      {
+        "titulo": "Meditación para conocer tu voz crítica",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditación-para-conocer-tu-voz-crítica.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "24:53"
+      },
+      {
+        "titulo": "Escaner corporal con amabilidad",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Escaner-Corporal-con-Amabilidad.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "41:47"
+      },
+      {
+        "titulo": "Ablanda, tranquiliza, permite",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Ablanda-tranquiliza-permite-1.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "25:31"
+      },
+      {
+        "titulo": "Meditación de tonglen",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-de-tonglen-1.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:49"
+      },
+      {
+        "titulo": "Meditación del Círculo infinito de la Compasión",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-del-Circulo-infinito-de-la-Compasion-1.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "29:25"
+      },
+      {
+        "titulo": "Meditación del color compasivo",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-del-color-compasivo-1.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "26:54"
+      },
+      {
+        "titulo": "Meditación para desarrollar el yo compasivo",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-para-desarrollar-el-yo-compasivo-1.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "31:00"
+      },
+      {
+        "titulo": "Pausa de la Autocompasión (I)",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Pausa-de-la-Autocompasion-I-1.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "32:16"
+      },
+      {
+        "titulo": "Pausa de la compasión (II)",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Pausa-de-la-compasion-II-1.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "26:17"
+      },
+      {
+        "titulo": "Reconciliarnos con nuestro niño interior",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Reconciliarnos-con-nuestro-nino-interior-1.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:23"
+      },
+      {
+        "titulo": "Recordando lo bueno en tí",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Recordando-lo-bueno-en-ti-1.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "26:23"
+      },
+      {
+        "titulo": "Aprendiendo a Perdonar",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Aprendiendo-a-Perdonar-1.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "26:37"
+      },
+      {
+        "titulo": "Compasion para todos mis Yoes",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Compasion-para-todos-mis-Yoes-1.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "29:25"
+      },
+      {
+        "titulo": "Conociendo a nuestra voz crítica",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Conociendo-a-nuestra-voz-critica-1.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:48"
+      },
+      {
+        "titulo": "Cultivando la Intención de perdonar",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Cultivando-la-Intencion-de-perdonar-1.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "33:37"
+      },
+      {
+        "titulo": "Meditación del voto de vida",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-del-voto-de-vida-1.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:11"
+      },
+      {
+        "titulo": "Descubrir nuestras necesidades insatisfechas",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Descubrir-nuestras-necesidades-insatisfechas.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:20"
+      },
+      {
+        "titulo": "Aprendiendo a perdonar",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Aprendiendo-a-perdonar.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "20:22"
+      }
+    ]
+  },
+  {
+    "titulo": "Consciencia emocional",
+    "pistas": [
+      {
+        "titulo": "Trabajar con la ira",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2020/07/Trabajar-con-la-ira.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:48"
+      },
+      {
+        "titulo": "El proceso emocional",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/9.-El-proceso-emocional.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "17:42"
+      },
+      {
+        "titulo": "Meditación de la cascada, el río, el lago",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditación-de-la-cascada-el-río-el-lago.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "23:58"
+      },
+      {
+        "titulo": "Reconociendo el trance de la falta de valía",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Reconociendo-el-trance-de-la-falta-de-valia.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "29:26"
+      },
+      {
+        "titulo": "De la ira al amor",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/De-la-ira-al-amor.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "30:25"
+      },
+      {
+        "titulo": "El Mar de tus Emociones",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/El-Mar-de-tus-Emociones.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:32"
+      },
+      {
+        "titulo": "Meditación del cuidado emocional",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-del-cuidado-emocional.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:21"
+      },
+      {
+        "titulo": "Regulando la Ansiedad",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Regulando-la-Ansiedad.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "26:39"
+      },
+      {
+        "titulo": "Trabajando con el miedo",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Trabajando-con-el-miedo.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "10:28"
+      },
+      {
+        "titulo": "Conectando con tu calma interior",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Conectando-con-tu-calma-interior-Sangha.mp3",
+        "voz": "Amparo",
+        "duracion": "25:22"
+      }
+    ]
+  },
+  {
+    "titulo": "Bondad amorosa",
+    "pistas": [
+      {
+        "titulo": "Meditación del altruismo",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2020/06/Meditación-del-altruismo.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:45"
+      },
+      {
+        "titulo": "Recibiendo generosidad",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditación-Recibiendo-generosidad-.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "23:56"
+      },
+      {
+        "titulo": "Espalda fuerte - Corazón suave",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditación-Espalda-fuerte-Corazón-suave.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:52"
+      },
+      {
+        "titulo": "Apreciando lo bueno de ti",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Apreciando-lo-bueno-de-ti.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:43"
+      },
+      {
+        "titulo": "El anhelo de felicidad",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/El-anhelo-de-felicidad.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "24:43"
+      },
+      {
+        "titulo": "Meditación caminando con gratitud",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-caminando-con-gratitud-1.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:15"
+      },
+      {
+        "titulo": "Meditación del amor compasivo",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-del-amor-compasivo.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:53"
+      },
+      {
+        "titulo": "Meditación del BENEFACTOR",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-del-BENEFACTOR.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "29:04"
+      },
+      {
+        "titulo": "Metta para etapas de mi vida",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Metta-para-etapas-de-mi-vida.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:47"
+      },
+      {
+        "titulo": "Metta para seres neutrales",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Metta-para-seres-neutrales.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "29:07"
+      }
+    ]
+  },
+  {
+    "titulo": "Ecuanimidad",
+    "pistas": [
+      {
+        "titulo": "Etiquetado de pensamientos",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2020/11/Etiquetadodepensamientos.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "14:17"
+      },
+      {
+        "titulo": "Aceptando a los demás",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Aceptando-a-los-demás.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "30:55"
+      },
+      {
+        "titulo": "Anclajes y abrir foco",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/anclajes-y-abrir-foco.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "25:15"
+      },
+      {
+        "titulo": "Ecuanimidad para seres difíciles",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Ecuanimidad-para-seres-dificiles.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:43"
+      },
+      {
+        "titulo": "Ecuanimidad para un ser querido",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Ecuanimidad-para-un-ser-querido.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:21"
+      },
+      {
+        "titulo": "Meditación de la Sabiduría",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-de-la-Sabiduria.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:21"
+      },
+      {
+        "titulo": "Meditación del espacio",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-del-espacio.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "26:58"
+      },
+      {
+        "titulo": "Meditación del lago",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-del-lago.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "26:54"
+      },
+      {
+        "titulo": "Practicando el _no hacer_",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Practicando-el-_no-hacer_.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:01"
+      }
+    ]
+  },
+  {
+    "titulo": "Consciencia corporal",
+    "pistas": [
+      {
+        "titulo": "Escaner corporal",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/7.-Escaner-corporal.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "30:36"
+      },
+      {
+        "titulo": "Escaner corporal con amabailidad",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Escaner-Corporal-con-Amabilidad.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "43:01"
+      },
+      {
+        "titulo": "Ejercicios de TSA-LUNG",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Ejercicios-de-TSA-LUNG.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "37:03"
+      },
+      {
+        "titulo": "Meditación de las sensaciones corporales",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-de-las-sensaciones-corporales.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:40"
+      },
+      {
+        "titulo": "Mindfulness de la emoción en el cuerpo",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Mindfulness-de-la-emocion-en-el-cuerpo.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:52"
+      }
+    ]
+  },
+  {
+    "titulo": "Otras",
+    "pistas": [
+      {
+        "titulo": "Meditación para despedir el año",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-para-despedir-el-ano-online-audio-converter.com_.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:14"
+      },
+      {
+        "titulo": "Meditación del propósito",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2020/03/Meditación-del-propósito.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "11:17"
+      },
+      {
+        "titulo": "Meditación de la gratitud",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2020/03/Meditación-de-la-gratitud.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "13:02"
+      },
+      {
+        "titulo": "Las actitudes Mindfulness",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2020/07/Las-actitudes-mindfulness.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:43"
+      },
+      {
+        "titulo": "Metta para principantes",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/14.-Metta-para-principiantes-1.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "17:33"
+      },
+      {
+        "titulo": "Meditación de las cartas (del corazón, cuerpo y mente)",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditación-de-las-cartas-Del-cuerpo-el-corazón-y-la-mente.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:14"
+      },
+      {
+        "titulo": "Meditación del no y del sí",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditación-del-no-y-del-sí.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "30:44"
+      },
+      {
+        "titulo": "Soy, no soy",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Soy-no-soy.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "29:18"
+      },
+      {
+        "titulo": "Cultivando nuestra fuerza interior",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Cultivando-nuestra-fuerza-interior.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "30:00"
+      },
+      {
+        "titulo": "Dejar ser, dejar ir, dejar entrar",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Dejar-ser-dejar-ir-dejar-entrar.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:18"
+      },
+      {
+        "titulo": "Respirando Yin Yang",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Respirando-Yin-Yang.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "30:14"
+      },
+      {
+        "titulo": "Alegría compartida",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Alegria-compartida.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "29:21"
+      },
+      {
+        "titulo": "Atravesando una crisis",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Atravesando-una-crisis.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "29:34"
+      },
+      {
+        "titulo": "Cultivando tu jardín",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Cultivando-tu-jardin.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "28:56"
+      },
+      {
+        "titulo": "Meditación de la montaña",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-de-la-montana.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "26:58"
+      },
+      {
+        "titulo": "Meditación de las tres preguntas",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-de-las-tres-preguntas.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "27:01"
+      },
+      {
+        "titulo": "Meditación del ego",
+        "url": "https://www.mettavalencia.com/wp-content/uploads/2021/04/Meditacion-del-ego.mp3",
+        "voz": "Amparo Pérez Das",
+        "duracion": "26:31"
+      }
+    ]
+  }
+]

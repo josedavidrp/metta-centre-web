@@ -1,0 +1,30 @@
+---
+import { getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+
+interface Props {
+  id: string;
+}
+const entrada = await getEntry("legal", Astro.props.id);
+if (!entrada) throw new Error(`Falta src/content/legal/${Astro.props.id}.md`);
+const { Content } = await render(entrada);
+---
+
+<Base title={`${entrada.data.titulo} · Metta Centre Valencia`} description={entrada.data.descripcion} noindex>
+  <section class="seccion">
+    <div class="contenedor prosa">
+      <h1>{entrada.data.titulo}</h1>
+      <Content />
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 {
+    margin-bottom: 32px;
+  }
+  .prosa :global(h2) {
+    font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+    scroll-margin-top: 96px;
+  }
+</style>

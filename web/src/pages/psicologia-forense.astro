@@ -1,0 +1,132 @@
+---
+import { getEntry } from "astro:content";
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import { sitio } from "../lib/sitio";
+
+const perito = await getEntry("equipo", "rosa-montolio-pastor");
+const ambitos = [
+  {
+    titulo: "Derecho de familia",
+    items: [
+      "Guarda y custodia",
+      "Patria potestad",
+      "Régimen de visitas",
+      "Conflictos parentales",
+      "Adopción",
+      "Mediación familiar",
+    ],
+  },
+  { titulo: "Menores", items: ["Abusos", "Acoso escolar"] },
+  {
+    titulo: "Derecho civil",
+    items: [
+      "Incapacitaciones",
+      "Valoración de lesiones y secuelas psicológicas",
+      "Impugnación de testamentos",
+      "Internamientos psiquiátricos voluntarios e involuntarios",
+    ],
+  },
+];
+---
+
+<Base
+  title="Psicólogo forense en Valencia: informes periciales · Metta Centre"
+  description="Informes periciales psicológicos en Valencia: familia, menores y civil. Perito psicóloga del Listado Oficial de Psicólogos Forenses del COP-CV."
+>
+  <section class="seccion">
+    <div class="contenedor">
+      <span class="eti">Psicología forense</span>
+      <h1>Peritajes psicológicos en Valencia</h1>
+      <p class="entradilla">Informes periciales psicológicos para procedimientos de familia, de menores y civiles.</p>
+      <div class="fila">
+        <a class="btn btn--principal" href={`tel:${sitio.telefonoE164}`}>Llamar al {sitio.telefono}</a>
+        <a class="btn btn--secundario" href={`mailto:${sitio.email}?subject=${encodeURIComponent("Consulta sobre informe pericial")}`}>
+          Enviar un correo
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--blanca">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <h2>Tipos de informe</h2>
+      </div>
+      <div class="rejilla rejilla--3">
+        {
+          ambitos.map((a) => (
+            <div class="tarjeta">
+              <h3>{a.titulo}</h3>
+              <ul>
+                {a.items.map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    perito && (
+      <section class="seccion">
+        <div class="contenedor perito">
+          <Image src={perito.data.foto} alt={`Retrato de ${perito.data.nombre}`} width={160} height={160} class="perito__foto" />
+          <div>
+            <span class="eti">Quién firma</span>
+            <h2>
+              <a href={`/equipo-profesional/${perito.id}/`}>{perito.data.nombre}</a>
+            </h2>
+            <p>
+              Psicóloga general sanitaria y máster en Psicología Jurídica y Forense. Miembro del Listado Oficial de
+              Psicólogos Forenses del Colegio Oficial de Psicólogos de la Comunidad Valenciana, con más de veinte años de
+              experiencia.
+            </p>
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  h1 {
+    margin: 16px 0 20px;
+    max-width: 16ch;
+  }
+  .entradilla {
+    margin-bottom: 28px;
+  }
+  .tarjeta h3 {
+    margin-bottom: 14px;
+  }
+  .tarjeta ul {
+    margin: 0;
+  }
+  .perito {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .perito > div {
+    flex: 1 1 320px;
+  }
+  .perito h2 {
+    margin: 10px 0 14px;
+  }
+  .perito h2 a {
+    color: var(--carbon);
+  }
+  .perito :global(.perito__foto) {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    filter: grayscale(1);
+    background: var(--piedra);
+  }
+</style>

@@ -1,0 +1,211 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import { fechaMedia, iso } from "../../lib/ediciones";
+
+const todas = (await getCollection("blog")).sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
+const articulos = todas.filter((e) => e.data.tipo === "articulo");
+const noticias = todas.filter((e) => e.data.tipo === "noticia");
+const albumes = todas.filter((e) => e.data.tipo === "galeria");
+const [destacado, ...resto] = articulos;
+---
+
+<Base
+  title="Blog de mindfulness y psicología · Metta Centre Valencia"
+  description="Artículos sobre mindfulness, compasión y salud emocional escritos por el equipo de Metta Centre Valencia, además de noticias y álbumes del centro."
+>
+  <section class="seccion">
+    <div class="contenedor">
+      <span class="eti">Blog</span>
+      <h1>Para leer con calma</h1>
+      <p class="entradilla">Mindfulness, compasión y salud emocional, explicados por el equipo del centro.</p>
+      <nav class="saltos" aria-label="Secciones del blog">
+        <a href="#articulos">Artículos ({articulos.length})</a>
+        <a href="#noticias">Noticias ({noticias.length})</a>
+        <a href="#albumes">Álbumes ({albumes.length})</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="seccion seccion--blanca" id="articulos">
+    <div class="contenedor">
+      <h2 class="sr">Artículos</h2>
+      {
+        destacado && (
+          <a class="destacado" href={`/${destacado.id}/`}>
+            {destacado.data.portada && (
+              <Image src={destacado.data.portada} alt="" widths={[480, 800]} sizes="(min-width: 860px) 520px, 100vw" class="destacado__img" loading="eager" />
+            )}
+            <span>
+              <span class="eti">Lo último · <time datetime={iso(destacado.data.fecha)}>{fechaMedia(destacado.data.fecha)}</time></span>
+              <strong>{destacado.data.titulo}</strong>
+              <span class="destacado__desc">{destacado.data.descripcion}</span>
+            </span>
+          </a>
+        )
+      }
+      <ul class="lista">
+        {
+          resto.map((e) => (
+            <li>
+              <a href={`/${e.id}/`}>{e.data.titulo}</a>
+              <span class="nota">
+                <time datetime={iso(e.data.fecha)}>{fechaMedia(e.data.fecha)}</time>
+                {e.data.temas.length > 0 && ` · ${e.data.temas.join(", ")}`}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion" id="noticias">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <h2>Noticias</h2>
+      </div>
+      <ul class="lista">
+        {
+          noticias.map((e) => (
+            <li>
+              <a href={`/${e.id}/`}>{e.data.titulo}</a>
+              <span class="nota"><time datetime={iso(e.data.fecha)}>{fechaMedia(e.data.fecha)}</time></span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion seccion--blanca" id="albumes">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <h2>Álbumes</h2>
+        <p class="entradilla">Fotos de retiros, cursos y encuentros.</p>
+      </div>
+      <ul class="albumes">
+        {
+          albumes.map((e) => (
+            <li>
+              <a href={`/${e.id}/`}>
+                {e.data.portada && <Image src={e.data.portada} alt="" width={360} height={240} class="albumes__img" />}
+                <span>{e.data.titulo}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 {
+    margin: 16px 0 20px;
+  }
+  .saltos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .saltos a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--piedra);
+    border-radius: 999px;
+    background: var(--blanco);
+    color: var(--carbon);
+    text-decoration: none;
+    font-size: 1rem;
+  }
+  .saltos a:hover {
+    border-color: var(--oliva);
+  }
+  .destacado {
+    display: grid;
+    gap: 28px 40px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    align-items: center;
+    color: var(--carbon);
+    text-decoration: none;
+    margin-bottom: 48px;
+  }
+  .destacado > span {
+    display: grid;
+    gap: 14px;
+  }
+  .destacado strong {
+    font: 500 clamp(1.7rem, 3.4vw, 2.4rem) / 1.14 var(--serif);
+    text-wrap: balance;
+  }
+  .destacado:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .destacado__desc {
+    color: var(--gris);
+  }
+  .destacado :global(.destacado__img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radio);
+    background: var(--piedra);
+  }
+  .lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0 48px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  }
+  .lista li {
+    margin: 0;
+    padding: 18px 0;
+    border-top: 1px solid var(--piedra);
+    display: grid;
+    gap: 6px;
+    max-width: none;
+  }
+  .lista a {
+    font: 500 1.25rem/1.3 var(--serif);
+    color: var(--carbon);
+    text-wrap: balance;
+  }
+  .albumes {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 28px 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  }
+  .albumes li {
+    margin: 0;
+  }
+  .albumes a {
+    display: grid;
+    gap: 12px;
+    color: var(--carbon);
+    text-decoration: none;
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+  .albumes a:hover span {
+    text-decoration: underline;
+  }
+  .albumes :global(.albumes__img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radio);
+    background: var(--piedra);
+  }
+</style>

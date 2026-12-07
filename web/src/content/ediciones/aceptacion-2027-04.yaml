@@ -1,0 +1,10 @@
+programa: mindfulness-y-aceptacion
+inicio: 2027-04-13
+fin: 2027-05-18
+horario: Martes, de 19:00 a 21:00
+precio: 240
+precioReducido:
+  importe: 210
+  condicion: hasta el 1 de abril
+reserva: 80
+inscripcion: abierta

@@ -1,0 +1,207 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Anillos from "../../../components/Anillos.astro";
+import series from "../../../data/meditaciones.json";
+import { sitio } from "../../../lib/sitio";
+
+const ancla = (t: string) =>
+  t
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/** Los audios siguen en su ruta de siempre; sólo se normaliza el dominio. */
+const audio = (u: string) => encodeURI(sitio.medios + new URL(u).pathname.normalize("NFC")).replace(/%25/g, "%");
+const minutos = (d: string) => {
+  const p = d.split(":").map(Number);
+  return p.length === 3 ? p[0] * 60 + p[1] : p[0];
+};
+const isoDur = (d: string) => {
+  const p = d.split(":").map(Number);
+  const [h, m, s] = p.length === 3 ? p : [0, p[0], p[1]];
+  return `PT${h ? `${h}H` : ""}${m}M${s}S`;
+};
+const total = series.reduce((n, s) => n + s.pistas.length, 0);
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Meditaciones guiadas de Metta Centre",
+    numberOfItems: total,
+    itemListElement: series.flatMap((s) => s.pistas).map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "AudioObject",
+        name: p.titulo,
+        contentUrl: audio(p.url),
+        duration: isoDur(p.duracion),
+        encodingFormat: "audio/mpeg",
+        inLanguage: "es",
+        creator: { "@type": "Person", name: p.voz },
+      },
+    })),
+  },
+];
+---
+
+<Base
+  title="Meditaciones guiadas gratis en español · Metta Centre"
+  description={`${total} meditaciones guiadas en audio por Amparo Pérez Das, psicóloga clínica: atención al presente, compasión, bondad amorosa, ecuanimidad y cuerpo. Gratis.`}
+  jsonld={jsonld}
+>
+  <section class="seccion cab">
+    <Anillos tamano={520} class="cab__ondas" />
+    <div class="contenedor cab__texto">
+      <span class="eti">Recursos</span>
+      <h1>Meditaciones guiadas</h1>
+      <p class="entradilla">
+        {total} audios para practicar en casa, grabados en el centro. Gratis y sin registro. Elige un tema y dale a
+        reproducir.
+      </p>
+      <nav class="temas" aria-label="Temas">
+        {
+          series.map((s) => (
+            <a href={`#${ancla(s.titulo)}`}>
+              {s.titulo} <span class="nota">{s.pistas.length}</span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  {
+    series.map((s) => (
+      <section class="seccion serie" id={ancla(s.titulo)}>
+        <div class="contenedor">
+          <div class="cabecera-seccion">
+            <h2>{s.titulo}</h2>
+          </div>
+          <ol class="pistas">
+            {s.pistas.map((p) => (
+              <li>
+                <div class="pista__info">
+                  <h3>{p.titulo}</h3>
+                  <span class="eti">
+                    {minutos(p.duracion)} min · {p.voz}
+                  </span>
+                </div>
+                <audio controls preload="none" src={audio(p.url)} aria-label={`${p.titulo}, ${minutos(p.duracion)} minutos`} />
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="seccion siguiente">
+    <div class="contenedor">
+      <h2>Practicar en grupo</h2>
+      <p class="entradilla">Cada jueves meditamos juntos, en el centro o por Zoom. Abierto a todos los niveles.</p>
+      <div class="fila">
+        <a class="btn btn--principal" href="/cursos/sangha/">Grupo de los jueves</a>
+        <a class="btn btn--secundario" href="/cursos-mindfulness-valencia/">Ver cursos</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Única línea de JavaScript del sitio: al empezar un audio se pausan los demás.
+  document.addEventListener(
+    "play",
+    (e) => {
+      for (const a of document.querySelectorAll("audio")) if (a !== e.target) a.pause();
+    },
+    true,
+  );
+</script>
+
+<style>
+  .cab {
+    position: relative;
+    overflow: hidden;
+  }
+  .cab__texto {
+    position: relative;
+  }
+  .cab :global(.cab__ondas) {
+    position: absolute;
+    right: -140px;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--lavanda);
+    pointer-events: none;
+  }
+  h1 {
+    margin: 16px 0 20px;
+  }
+  .temas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .temas a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--piedra);
+    border-radius: 999px;
+    background: var(--blanco);
+    color: var(--carbon);
+    text-decoration: none;
+    font-size: 1rem;
+  }
+  .temas a:hover {
+    border-color: var(--oliva);
+  }
+  .serie:nth-of-type(even) {
+    background: var(--blanco);
+  }
+  .pistas {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .pistas li {
+    margin: 0;
+    padding: 16px 0;
+    border-top: 1px solid var(--piedra);
+    display: grid;
+    gap: 12px 32px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    align-items: center;
+    max-width: none;
+  }
+  @media (max-width: 760px) {
+    .pistas li {
+      grid-template-columns: 1fr;
+    }
+  }
+  .pista__info {
+    display: grid;
+    gap: 6px;
+  }
+  .pistas h3 {
+    font-size: 1.3rem;
+  }
+  audio {
+    width: 100%;
+    height: 48px;
+  }
+  .siguiente {
+    background: var(--niebla);
+  }
+  .siguiente .entradilla {
+    color: var(--carbon);
+    margin: 14px 0 24px;
+  }
+</style>

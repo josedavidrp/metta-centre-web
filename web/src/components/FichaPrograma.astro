@@ -1,0 +1,622 @@
+---
+import { getEntries, render } from "astro:content";
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Formulario from "./Formulario.astro";
+import {
+  type Programa,
+  edicionesDe,
+  estadoDe,
+  euros,
+  fechaLarga,
+  fechaMedia,
+  iso,
+  rutaPrograma,
+} from "../lib/ediciones";
+import { sitio } from "../lib/sitio";
+
+interface Props {
+  programa: Programa;
+}
+const { programa } = Astro.props;
+const p = programa.data;
+const { Content } = await render(programa);
+const docentes = await getEntries(p.docentes);
+const ediciones = await edicionesDe(programa.id);
+const hoy = new Date();
+
+const esRetiro = p.tipo === "retiro";
+const padre = esRetiro
+  ? { texto: "Retiros", href: "/retiros-mindfulness/" }
+  : { texto: "Cursos de mindfulness", href: "/cursos-mindfulness-valencia/" };
+const h1 = p.sigla ? `${p.titulo} (${p.sigla})` : p.titulo;
+const hayAbierta = ediciones.some((e) => estadoDe(e).clave === "abierta");
+const esReserva = hayAbierta || Boolean(p.permanente);
+const abiertas = ediciones.filter((e) => estadoDe(e).clave === "abierta");
+/** Días sueltos (p. ej. retiros urbanos) de las ediciones abiertas que aún no han pasado. */
+const diasSueltos = abiertas.flatMap((e) => e.data.fechasSueltas.filter((f) => f.fecha >= hoy));
+const etiquetaEdicion = (ed: (typeof ediciones)[number]) =>
+  [ed.data.nombre, `${fechaMedia(ed.data.inicio)} – ${fechaMedia(ed.data.fin)}`, ed.data.horario].filter(Boolean).join(" · ");
+const url = new URL(rutaPrograma(programa), sitio.url).href;
+
+const jsonld: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: h1,
+    description: p.resumen,
+    url,
+    inLanguage: "es",
+    provider: { "@id": `${sitio.url}/#negocio` },
+    hasCourseInstance: ediciones
+      .filter((e) => e.data.fechasSueltas.length === 0)
+      .map((e) => ({
+        "@type": "CourseInstance",
+        courseMode: e.data.modalidad?.toLowerCase().includes("línea") ? ["Onsite", "Online"] : "Onsite",
+        startDate: iso(e.data.inicio),
+        endDate: iso(e.data.fin),
+        location: e.data.lugar,
+        instructor: docentes.map((d) => ({ "@type": "Person", name: d.data.nombre })),
+        ...(e.data.precio && {
+          offers: { "@type": "Offer", price: e.data.precio, priceCurrency: "EUR", url },
+        }),
+      })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: padre.texto, item: new URL(padre.href, sitio.url).href },
+      { "@type": "ListItem", position: 2, name: p.titulo, item: url },
+    ],
+  },
+];
+---
+
+<Base title={p.seo.title} description={p.seo.description} jsonld={jsonld}>
+  <section class="seccion cab">
+    <div class="contenedor cab__rejilla">
+      <div>
+        <nav aria-label="Migas de pan" class="eti"><a href={padre.href}>← {padre.texto}</a></nav>
+        <h1>{p.titulo}{p.sigla && <span class="sigla"> {p.sigla}</span>}</h1>
+        <p class="entradilla">{p.resumen}</p>
+        <ul class="hechos">
+          <li>{p.duracion}</li>
+          <li>{p.experienciaPrevia}</li>
+        </ul>
+      </div>
+
+      <aside class="clave" aria-label="Datos clave">
+        {
+          p.permanente && (
+            <div class="tarjeta">
+              <span class="estado">Todo el año</span>
+              <dl class="datos">
+                <dt>Cuándo</dt>
+                <dd>{p.permanente.horario}</dd>
+                <dt>Formato</dt>
+                <dd>{p.permanente.modalidad}</dd>
+                <dt>Precio</dt>
+                <dd>{p.permanente.precio}</dd>
+              </dl>
+              <a class="btn btn--principal" href="#reservar">
+                Quiero venir
+              </a>
+            </div>
+          )
+        }
+        {
+          !p.permanente && ediciones.length === 0 && (
+            <div class="tarjeta">
+              <span class="estado estado--cerrada">Sin fecha todavía</span>
+              <p>Ahora mismo no hay una edición convocada. Déjanos tu contacto y te escribimos cuando salga la próxima.</p>
+              <a class="btn btn--principal" href="#reservar">
+                Avísame de la próxima
+              </a>
+            </div>
+          )
+        }
+        {
+          ediciones.map((ed) => {
+            const e = ed.data;
+            const estado = estadoDe(ed);
+            const futuras = e.fechasSueltas.filter((f) => f.fecha >= hoy);
+            return (
+              <div class="tarjeta">
+                <span class={`estado estado--${estado.clave}`}>{estado.texto}</span>
+                {e.nombre && <p class="clave__nombre">{e.nombre}</p>}
+                <dl class="datos">
+                  {futuras.length > 0 ? (
+                    <>
+                      <dt>Fechas</dt>
+                      <dd>
+                        <ul class="fechas">
+                          {futuras.map((f) => (
+                            <li>
+                              <time datetime={iso(f.fecha)}>{fechaMedia(f.fecha)}</time> · {f.tema}
+                            </li>
+                          ))}
+                        </ul>
+                      </dd>
+                    </>
+                  ) : (
+                    <>
+                      <dt>{e.inicio < hoy ? "Empezó" : "Empieza"}</dt>
+                      <dd>
+                        <time datetime={iso(e.inicio)}>{fechaLarga(e.inicio)}</time>
+                      </dd>
+                      <dt>Termina</dt>
+                      <dd>
+                        <time datetime={iso(e.fin)}>{fechaMedia(e.fin)}</time>
+                      </dd>
+                    </>
+                  )}
+                  <dt>Horario</dt>
+                  <dd>{e.horario}</dd>
+                  {e.modalidad && (
+                    <>
+                      <dt>Formato</dt>
+                      <dd>{e.modalidad}</dd>
+                    </>
+                  )}
+                  <dt>Lugar</dt>
+                  <dd>{e.lugar}</dd>
+                  <dt>Precio</dt>
+                  <dd>
+                    {e.precio ? (
+                      <>
+                        <strong>{euros(e.precio)}</strong>
+                        {e.precioReducido && (
+                          <span class="clave__linea">
+                            {euros(e.precioReducido.importe)} {e.precioReducido.condicion}
+                          </span>
+                        )}
+                        {e.reserva && <span class="clave__linea">Reserva de plaza: {euros(e.reserva)}</span>}
+                      </>
+                    ) : (
+                      "Consúltanos"
+                    )}
+                  </dd>
+                  {e.incluye && (
+                    <>
+                      <dt>Incluye</dt>
+                      <dd>{e.incluye}</dd>
+                    </>
+                  )}
+                </dl>
+                {estado.clave === "abierta" ? (
+                  <a class="btn btn--principal" href="#reservar">
+                    Reservar plaza
+                  </a>
+                ) : (
+                  <a class="btn btn--secundario" href="#reservar">
+                    Avísame de la próxima
+                  </a>
+                )}
+              </div>
+            );
+          })
+        }
+      </aside>
+    </div>
+  </section>
+
+  <section class="seccion seccion--blanca">
+    <div class="contenedor dos">
+      <div>
+        <h2>Para quién es</h2>
+        <ul class="para">
+          {p.paraQuien.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+      <div class="prosa">
+        <h2>En qué consiste</h2>
+        <Content />
+      </div>
+    </div>
+  </section>
+
+  {
+    p.sesiones.length > 0 && (
+      <section class="seccion">
+        <div class="contenedor">
+          <div class="cabecera-seccion">
+            <span class="eti">Programa</span>
+            <h2>Semana a semana</h2>
+          </div>
+          <ol class="sesiones">
+            {p.sesiones.map((s) => (
+              <li>{s}</li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="seccion seccion--blanca">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <span class="eti">Quién lo imparte</span>
+      </div>
+      {
+        docentes.map((d) => (
+          <div class="docente">
+            <Image src={d.data.foto} alt={`Retrato de ${d.data.nombre}`} width={160} height={160} class="docente__foto" />
+            <div>
+              <h2 class="docente__nombre">
+                <a href={`/equipo-profesional/${d.id}/`}>{d.data.nombre}</a>
+              </h2>
+              <p class="nota">
+                {d.data.cargo}
+                {d.data.especialidad && ` · ${d.data.especialidad}`}
+              </p>
+              {p.acreditacion && <p>{p.acreditacion}</p>}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    p.testimonios.length > 0 && (
+      <section class="seccion">
+        <div class="contenedor">
+          <div class="cabecera-seccion">
+            <span class="eti">Quien ya lo ha hecho</span>
+          </div>
+          <div class="rejilla rejilla--2">
+            {p.testimonios.map((t) => (
+              <figure class="cita aparece">
+                <blockquote>«{t.texto}»</blockquote>
+                <figcaption class="eti">{t.autor}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    p.faq.length > 0 && (
+      <section class="seccion seccion--blanca">
+        <div class="contenedor">
+          <div class="cabecera-seccion">
+            <h2>Preguntas frecuentes</h2>
+          </div>
+          <div class="faq">
+            {p.faq.map((f) => (
+              <details>
+                <summary>{f.p}</summary>
+                <p>{f.r}</p>
+              </details>
+            ))}
+            <details>
+              <summary>¿Cómo se paga?</summary>
+              <p>
+                Por transferencia, Bizum o en efectivo en el centro. La plaza queda confirmada cuando recibimos el
+                justificante. El importe completo se abona antes de empezar.
+              </p>
+            </details>
+            <details>
+              <summary>¿Y si no puedo ir al final?</summary>
+              <p>
+                Con el pago completo hecho: si cancelas hasta 10 días antes del inicio te devolvemos el 90 %; entre 9 y
+                7 días antes, el 75 %; con 6 días o menos no hay devolución. Si el curso lo cancela Metta Centre, se
+                devuelve el 100 %.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="seccion reservar" id="reservar">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <h2>{esReserva ? "Reservar plaza" : "Avísame de la próxima edición"}</h2>
+        <p class="entradilla">
+          {
+            esReserva
+              ? "Déjanos tus datos y te respondemos para confirmar la plaza y explicarte cómo hacer el pago. Enviar el formulario no te compromete a nada."
+              : "Déjanos tu correo y te escribimos en cuanto haya fecha. Sin compromiso."
+          }
+        </p>
+      </div>
+
+      <Formulario
+        accion="/api/reserva/"
+        enviar={esReserva ? "Pedir mi plaza" : "Avisadme"}
+        id="reserva"
+        destinoDemo={esReserva ? "/reserva-recibida/" : "/aviso-recibido/"}
+      >
+        <input type="hidden" name="programa" value={h1} />
+        <input type="hidden" name="modo" value={esReserva ? "reserva" : "aviso"} />
+
+        {abiertas.length === 1 && <input type="hidden" name="edicion" value={etiquetaEdicion(abiertas[0])} />}
+        {
+          abiertas.length > 1 && (
+            <fieldset class="campo">
+              <legend>¿Qué edición te interesa?</legend>
+              {abiertas.map((ed, i) => (
+                <div class="opcion">
+                  <input type="radio" id={`reserva-edicion-${i}`} name="edicion" value={etiquetaEdicion(ed)} checked={i === 0} />
+                  <label for={`reserva-edicion-${i}`}>{etiquetaEdicion(ed)}</label>
+                </div>
+              ))}
+            </fieldset>
+          )
+        }
+        {
+          diasSueltos.length > 0 && (
+            <fieldset class="campo">
+              <legend>
+                ¿Qué días quieres venir? <span class="campo__opcional">(puedes marcar varios)</span>
+              </legend>
+              {diasSueltos.map((f, i) => (
+                <div class="opcion">
+                  <input type="checkbox" id={`reserva-dia-${i}`} name="fechas" value={`${fechaMedia(f.fecha)} · ${f.tema}`} />
+                  <label for={`reserva-dia-${i}`}>
+                    {fechaMedia(f.fecha)} · {f.tema}
+                  </label>
+                </div>
+              ))}
+            </fieldset>
+          )
+        }
+
+        <div class="campo">
+          <label for="reserva-nombre">Nombre y apellidos</label>
+          <input type="text" id="reserva-nombre" name="nombre" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="reserva-nombre-error" />
+          <p class="campo__error" id="reserva-nombre-error" data-error="nombre"></p>
+        </div>
+        <div class="campo">
+          <label for="reserva-email">Correo electrónico</label>
+          <input type="email" id="reserva-email" name="email" autocomplete="email" required maxlength="160" aria-describedby="reserva-email-error" />
+          <p class="campo__error" id="reserva-email-error" data-error="email"></p>
+        </div>
+        {
+          esReserva && (
+            <>
+              <div class="campo">
+                <label for="reserva-telefono">
+                  Teléfono <span class="campo__opcional">(opcional)</span>
+                </label>
+                <input type="tel" id="reserva-telefono" name="telefono" autocomplete="tel" maxlength="30" aria-describedby="reserva-telefono-error" />
+                <p class="campo__error" id="reserva-telefono-error" data-error="telefono"></p>
+              </div>
+              <div class="campo">
+                <label for="reserva-comentario">
+                  ¿Alguna duda o algo que debamos saber? <span class="campo__opcional">(opcional)</span>
+                </label>
+                <textarea id="reserva-comentario" name="comentario" maxlength="2000" rows="4" />
+              </div>
+            </>
+          )
+        }
+      </Formulario>
+
+      {
+        esReserva && (
+          <div class="despues">
+            <h3>Qué pasa después</h3>
+            <ol>
+              <li>Recibimos tu solicitud y te respondemos por correo o teléfono.</li>
+              <li>Haces el pago por transferencia, Bizum o en efectivo en el centro.</li>
+              <li>La plaza queda confirmada cuando recibimos el justificante.</li>
+            </ol>
+            <p class="nota">
+              Antes de pagar puedes leer la <a href="/politica-de-cancelacion/">política de cancelación</a>.
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cab__rejilla {
+    display: grid;
+    gap: 40px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .cab__rejilla {
+      grid-template-columns: 1fr;
+    }
+  }
+  .cab h1 {
+    margin: 18px 0 20px;
+  }
+  .cab nav a {
+    color: var(--gris);
+    text-decoration: none;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  .sigla {
+    font: 500 0.4em/1 var(--mono);
+    letter-spacing: 0.1em;
+    color: var(--lavanda-prof);
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .hechos {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hechos li {
+    margin: 0;
+    padding: 8px 14px;
+    border: 1px solid var(--piedra);
+    border-radius: 999px;
+    font-size: 0.95rem;
+    background: var(--blanco);
+  }
+  .clave {
+    display: grid;
+    gap: 16px;
+  }
+  .clave .tarjeta {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+  .clave__nombre {
+    font: 500 1.3rem/1.2 var(--serif);
+    margin: 0;
+  }
+  .clave__linea {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--gris);
+  }
+  .fechas {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .dos {
+    display: grid;
+    gap: 40px 64px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  }
+  .dos h2 {
+    margin-bottom: 20px;
+  }
+  .para {
+    list-style: none;
+    padding: 0;
+  }
+  .para li {
+    padding: 14px 0 14px 34px;
+    border-bottom: 1px solid var(--piedra);
+    position: relative;
+    margin: 0;
+  }
+  .para li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 21px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid var(--oliva);
+    box-shadow: 0 0 0 4px var(--blanco), 0 0 0 5px color-mix(in srgb, var(--oliva) 45%, transparent);
+  }
+  .sesiones {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: s;
+    display: grid;
+    gap: 0 40px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+  .sesiones li {
+    counter-increment: s;
+    margin: 0;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--piedra);
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    max-width: none;
+  }
+  .sesiones li::before {
+    content: counter(s, decimal-leading-zero);
+    font: 500 0.78rem/1 var(--mono);
+    color: var(--lavanda-prof);
+    letter-spacing: 0.08em;
+  }
+  .docente {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .docente > div {
+    flex: 1 1 320px;
+  }
+  .docente__foto {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    filter: grayscale(1);
+    background: var(--piedra);
+  }
+  .docente__nombre {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    margin-bottom: 6px;
+  }
+  .docente__nombre a {
+    color: var(--carbon);
+  }
+  .cita {
+    margin: 0;
+    padding: 0 0 0 24px;
+    border-left: 2px solid var(--lavanda);
+  }
+  .cita blockquote {
+    margin: 0 0 14px;
+    font: 500 clamp(1.25rem, 2.2vw, 1.5rem) / 1.35 var(--serif);
+    max-width: 32ch;
+  }
+  .faq {
+    max-width: 760px;
+  }
+  .faq details {
+    border-bottom: 1px solid var(--piedra);
+  }
+  .faq summary {
+    cursor: pointer;
+    padding: 18px 36px 18px 0;
+    font-weight: 700;
+    list-style: none;
+    position: relative;
+    min-height: 48px;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: "+";
+    position: absolute;
+    right: 6px;
+    top: 14px;
+    font: 400 1.5rem/1 var(--sans);
+    color: var(--oliva);
+    transition: rotate var(--rapido) var(--curva);
+  }
+  .faq details[open] summary::after {
+    rotate: 45deg;
+  }
+  .faq details p {
+    padding-bottom: 18px;
+  }
+  .reservar {
+    background: var(--niebla);
+  }
+  .reservar .entradilla {
+    color: var(--carbon);
+  }
+  .despues {
+    margin-top: 48px;
+    max-width: 620px;
+  }
+  .despues h3 {
+    margin-bottom: 12px;
+  }
+</style>

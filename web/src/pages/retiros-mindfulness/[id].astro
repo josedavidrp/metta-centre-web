@@ -1,0 +1,12 @@
+---
+import { getCollection } from "astro:content";
+import FichaPrograma from "../../components/FichaPrograma.astro";
+
+export async function getStaticPaths() {
+  const programas = await getCollection("programas", (p) => p.data.tipo === "retiro");
+  return programas.map((programa) => ({ params: { id: programa.id }, props: { programa } }));
+}
+const { programa } = Astro.props;
+---
+
+<FichaPrograma programa={programa} />

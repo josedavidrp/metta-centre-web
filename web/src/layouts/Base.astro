@@ -1,0 +1,96 @@
+---
+import { Font } from "astro:assets";
+import Cabecera from "../components/Cabecera.astro";
+import Pie from "../components/Pie.astro";
+import { esDemo, sitio } from "../lib/sitio";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** JSON-LD propio de la página; el del negocio se añade siempre. */
+  jsonld?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title, description, jsonld = [], noindex = false } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+
+/* Sólo datos verificados en el sitio actual. Horario y nº de registro sanitario
+   se añadirán cuando el centro los confirme. */
+const negocio = {
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  "@id": `${sitio.url}/#negocio`,
+  name: sitio.nombre,
+  description: `Centro de ${sitio.descriptor.toLowerCase()} en ${sitio.direccion.barrio}, Valencia.`,
+  url: sitio.url,
+  telephone: sitio.telefonoE164,
+  email: sitio.email,
+  foundingDate: String(sitio.fundacion),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: sitio.direccion.calle,
+    postalCode: sitio.direccion.cp,
+    addressLocality: sitio.direccion.ciudad,
+    addressRegion: "Valencia",
+    addressCountry: "ES",
+  },
+  sameAs: Object.values(sitio.redes),
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonica} />
+    {(noindex || esDemo) && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={sitio.nombre} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonica} />
+    <meta name="theme-color" content="#f6f4ee" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Font cssVariable="--font-fraunces" preload />
+    <Font cssVariable="--font-mulish" preload />
+    <Font cssVariable="--font-plex-mono" />
+    {[negocio, ...jsonld].map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  </head>
+  <body>
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+    {
+      esDemo && (
+        <p class="demo">
+          Versión de demostración del rediseño. Los formularios no envían nada. La web oficial es{" "}
+          <a href={sitio.url}>mettavalencia.com</a>.
+        </p>
+      )
+    }
+    <Cabecera />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Pie />
+  </body>
+</html>
+
+<style>
+  .demo {
+    margin: 0;
+    padding: 8px var(--margen);
+    background: var(--carbon);
+    color: var(--blanco);
+    font-size: 0.85rem;
+    text-align: center;
+    max-width: none;
+  }
+  .demo a {
+    color: inherit;
+  }
+</style>

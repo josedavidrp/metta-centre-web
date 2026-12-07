@@ -1,0 +1,119 @@
+---
+import { getEntry } from "astro:content";
+import {
+  type Edicion,
+  estadoDe,
+  euros,
+  fechaCorta,
+  fechaLarga,
+  proximaFecha,
+  rutaPrograma,
+} from "../lib/ediciones";
+
+interface Props {
+  edicion: Edicion;
+}
+const { edicion } = Astro.props;
+const e = edicion.data;
+const programa = await getEntry(e.programa);
+if (!programa) throw new Error(`Edición ${edicion.id}: programa inexistente`);
+
+const estado = estadoDe(edicion);
+const ruta = rutaPrograma(programa);
+const siguiente = proximaFecha(edicion);
+const temaSiguiente = e.fechasSueltas.find((f) => f.fecha.getTime() === siguiente.getTime())?.tema;
+const yaEmpezo = e.inicio < new Date() && e.fechasSueltas.length === 0;
+---
+
+<article class="tarjeta edicion">
+  <span class={`estado estado--${estado.clave}`}>{estado.texto}</span>
+  <h3>
+    <a href={ruta}>{e.nombre ?? programa.data.titulo}</a>
+  </h3>
+  {
+    programa.data.sigla && (
+      <p class="nota edicion__sub">
+        Programa {programa.data.sigla} · {programa.data.duracion}
+      </p>
+    )
+  }
+  <dl class="datos">
+    <dt>{e.fechasSueltas.length ? "Próximo" : yaEmpezo ? "Empezó" : "Empieza"}</dt>
+    <dd>
+      <time datetime={siguiente.toISOString().slice(0, 10)}>{fechaLarga(siguiente)}</time>
+      {temaSiguiente && <span> · {temaSiguiente}</span>}
+    </dd>
+    <dt>Horario</dt>
+    <dd>{e.horario}</dd>
+    {
+      e.modalidad && (
+        <>
+          <dt>Formato</dt>
+          <dd>{e.modalidad}</dd>
+        </>
+      )
+    }
+    <dt>Precio</dt>
+    <dd>
+      {
+        e.precio ? (
+          <>
+            {euros(e.precio)}
+            {e.precioReducido && (
+              <span class="nota">
+                {" "}
+                · {euros(e.precioReducido.importe)} {e.precioReducido.condicion}
+              </span>
+            )}
+          </>
+        ) : (
+          <a href="/contacto/">Consúltanos</a>
+        )
+      }
+    </dd>
+  </dl>
+  <div class="fila edicion__acciones">
+    {
+      estado.clave === "abierta" ? (
+        <a class="btn btn--principal" href={`${ruta}#reservar`}>
+          Reservar plaza<span class="sr"> en {programa.data.titulo}</span>
+        </a>
+      ) : (
+        <a class="btn btn--secundario" href={`${ruta}#reservar`}>
+          Avísame de la próxima<span class="sr"> edición de {programa.data.titulo}</span>
+        </a>
+      )
+    }
+  </div>
+  {e.fin && !e.fechasSueltas.length && <p class="nota edicion__fin">Termina el {fechaCorta(e.fin)}.</p>}
+</article>
+
+<style>
+  .edicion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .edicion h3 a {
+    color: var(--carbon);
+    text-decoration: none;
+  }
+  .edicion h3 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  .edicion__sub {
+    margin: -8px 0 0;
+  }
+  .edicion__acciones {
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .edicion__fin {
+    margin: 0;
+  }
+  .datos {
+    font-size: 1rem;
+  }
+</style>

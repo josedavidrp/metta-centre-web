@@ -1,0 +1,20 @@
+{
+  "name": "metta-centre-web",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:demo": "PUBLIC_DEMO=1 astro build && node scripts/prefijar-base.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "generate-types": "wrangler types"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "wrangler": "^4.171.1"
+  }
+}

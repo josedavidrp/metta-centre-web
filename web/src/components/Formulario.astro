@@ -1,0 +1,128 @@
+---
+/**
+ * Envoltorio común de los formularios: campo trampa, Turnstile (si hay clave),
+ * consentimiento, botón y avisos. Los campos propios van en el slot.
+ * Funciona sin JavaScript (envío normal y redirección); con él, los errores
+ * aparecen junto a cada campo sin perder lo escrito.
+ */
+import { PUBLIC_TURNSTILE_SITEKEY } from "astro:env/client";
+import { esDemo, sitio } from "../lib/sitio";
+
+interface Props {
+  /** Ruta del endpoint, p. ej. /api/contacto/ */
+  accion: string;
+  /** Texto del botón. */
+  enviar: string;
+  /** Prefijo para los id, por si hubiera dos formularios en una página. */
+  id: string;
+  /** Página de confirmación a la que se salta en la demo, donde no hay servidor. */
+  destinoDemo: string;
+}
+const { accion, enviar, id, destinoDemo } = Astro.props;
+const demo = esDemo ? import.meta.env.BASE_URL.replace(/\/$/, "") + destinoDemo : undefined;
+---
+
+<form class="formulario" method="post" action={accion} data-formulario data-demo={demo}>
+  <div class="formulario__aviso" role="alert" tabindex="-1" hidden data-aviso></div>
+
+  <slot />
+
+  <!-- Campo trampa: invisible para las personas, los robots lo rellenan. -->
+  <div class="formulario__trampa" aria-hidden="true">
+    <label for={`${id}-web`}>No rellenes este campo</label>
+    <input type="text" id={`${id}-web`} name="web" tabindex="-1" autocomplete="off" />
+  </div>
+
+  {PUBLIC_TURNSTILE_SITEKEY && <div class="cf-turnstile" data-sitekey={PUBLIC_TURNSTILE_SITEKEY} data-theme="light" />}
+
+  <div class="campo campo--casilla">
+    <input type="checkbox" id={`${id}-privacidad`} name="privacidad" value="si" required aria-describedby={`${id}-privacidad-error`} />
+    <label for={`${id}-privacidad`}>
+      Acepto que Metta Centre Valencia use estos datos para responder a mi solicitud.
+    </label>
+    <p class="campo__error" id={`${id}-privacidad-error`} data-error="privacidad"></p>
+  </div>
+  <p class="formulario__legal">
+    Responsable: Amparo Pérez Das (Metta Centre Valencia). Finalidad: atender lo que nos pides. Base legal: tu
+    consentimiento, que puedes retirar cuando quieras. Más detalle en la{" "}
+    <a href="/aviso-legal/#política-de-confidencialidad">política de privacidad</a>.
+  </p>
+
+  <div class="formulario__pie">
+    <button class="btn btn--principal" type="submit" data-texto-enviando="Enviando…">{enviar}</button>
+    <p class="nota">
+      ¿Prefieres hablar? <a href={`tel:${sitio.telefonoE164}`}>{sitio.telefono}</a>{" · "}
+      <a href={sitio.whatsapp} rel="noopener">WhatsApp</a>
+    </p>
+  </div>
+</form>
+
+{PUBLIC_TURNSTILE_SITEKEY && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}
+
+<script>
+  type Respuesta = { ok: boolean; destino?: string; errores?: Record<string, string>; fallo?: boolean };
+
+  const FALLO =
+    "No hemos podido enviar el formulario. Lo que has escrito sigue aquí: prueba otra vez en un momento o escríbenos por WhatsApp.";
+
+  for (const form of document.querySelectorAll<HTMLFormElement>("[data-formulario]")) {
+    const aviso = form.querySelector<HTMLElement>("[data-aviso]")!;
+    const boton = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const textoBoton = boton.textContent ?? "";
+
+    const limpiar = () => {
+      aviso.hidden = true;
+      for (const p of form.querySelectorAll<HTMLElement>("[data-error]")) p.textContent = "";
+      for (const c of form.querySelectorAll("[aria-invalid]")) c.removeAttribute("aria-invalid");
+    };
+
+    const mostrarAviso = (texto: string) => {
+      aviso.textContent = texto;
+      aviso.hidden = false;
+      aviso.focus();
+    };
+
+    form.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      limpiar();
+      // Demo sin servidor: no se envía nada, sólo se enseña la página de confirmación.
+      if (form.dataset.demo) {
+        location.assign(form.dataset.demo);
+        return;
+      }
+      boton.disabled = true;
+      boton.textContent = boton.dataset.textoEnviando ?? textoBoton;
+      try {
+        const r = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { accept: "application/json" },
+        });
+        const datos = (await r.json()) as Respuesta;
+        if (datos.ok && datos.destino) {
+          location.assign(datos.destino);
+          return;
+        }
+        const errores = datos.errores ?? {};
+        let primero: HTMLElement | null = null;
+        for (const [nombre, texto] of Object.entries(errores)) {
+          const hueco = form.querySelector<HTMLElement>(`[data-error="${nombre}"]`);
+          const control = form.querySelector<HTMLElement>(`[name="${nombre}"]`);
+          if (!hueco || !control) continue;
+          hueco.textContent = texto;
+          control.setAttribute("aria-invalid", "true");
+          primero ??= control;
+        }
+        if (primero) primero.focus();
+        else mostrarAviso(errores.formulario ?? FALLO);
+        // El token de Turnstile sólo vale una vez.
+        (window as { turnstile?: { reset: () => void } }).turnstile?.reset();
+      } catch {
+        mostrarAviso(FALLO);
+      } finally {
+        boton.disabled = false;
+        boton.textContent = textoBoton;
+      }
+    });
+  }
+</script>

@@ -1,0 +1,14 @@
+programa: urbanos
+inicio: 2026-08-01
+fin: 2027-07-10
+horario: Sábados, de 10:00 a 14:00
+modalidad: Presencial
+precio: 40
+incluye: Meditaciones guiadas y pausa para el café
+inscripcion: abierta
+fechasSueltas:
+  - { fecha: 2027-01-16, tema: Compasión }
+  - { fecha: 2027-02-27, tema: Ecuanimidad }
+  - { fecha: 2027-04-10, tema: Alegría altruista }
+  - { fecha: 2027-05-22, tema: Aceptación }
+  - { fecha: 2027-06-26, tema: Perdón }

@@ -1,0 +1,77 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+
+const equipo = (await getCollection("equipo")).sort((a, b) => a.data.orden - b.data.orden);
+---
+
+<Base
+  title="Equipo profesional · Metta Centre Valencia"
+  description="El equipo de Metta Centre Valencia: psicólogas y psicólogos sanitarios especializados en mindfulness, compasión, trauma, adicciones y psicología forense."
+>
+  <section class="seccion">
+    <div class="contenedor">
+      <span class="eti">El centro</span>
+      <h1>Equipo profesional</h1>
+      <p class="entradilla">Las personas que vas a encontrarte en Metta Centre.</p>
+    </div>
+  </section>
+  <section class="seccion seccion--blanca">
+    <div class="contenedor">
+      <ul class="equipo">
+        {
+          equipo.map((m) => (
+            <li class="aparece">
+              <a href={`/equipo-profesional/${m.id}/`}>
+                <Image src={m.data.foto} alt="" width={200} height={200} class="foto" />
+                <h2>{m.data.nombre}</h2>
+              </a>
+              <p class="nota">
+                {m.data.cargo}
+                {m.data.especialidad && <><br />{m.data.especialidad}</>}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 {
+    margin: 16px 0 20px;
+  }
+  .equipo {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 48px 32px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .equipo li {
+    margin: 0;
+  }
+  .equipo a {
+    color: var(--carbon);
+    text-decoration: none;
+  }
+  .equipo a:hover h2 {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  .equipo h2 {
+    font-size: 1.5rem;
+    margin: 18px 0 6px;
+  }
+  .equipo :global(.foto) {
+    width: 168px;
+    height: 168px;
+    border-radius: 50%;
+    object-fit: cover;
+    filter: grayscale(1);
+    background: var(--piedra);
+  }
+</style>

@@ -1,0 +1,154 @@
+---
+import Anillos from "./Anillos.astro";
+import { navegacion, sitio } from "../lib/sitio";
+
+// Sin el prefijo del repositorio cuando se sirve como demo.
+const ruta = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/";
+const activa = (href: string) => ruta === href || (href !== "/" && ruta.startsWith(href));
+const enPsicologia = ruta.startsWith("/psicologia");
+const accion = enPsicologia
+  ? { texto: "Pedir cita", href: "/contacto/" }
+  : { texto: "Próximos cursos", href: "/cursos-mindfulness-valencia/#proximas" };
+---
+
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="/">
+      <Anillos tamano={40} class="marca__simbolo" />
+      <span class="marca__texto">
+        <span class="marca__nombre">{sitio.nombreCorto}</span>
+        <span class="marca__descriptor">{sitio.descriptor}</span>
+        <span class="sr">. Ir al inicio</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        {
+          navegacion.map((n) => (
+            <li>
+              <a href={n.href} aria-current={activa(n.href) ? "page" : undefined}>
+                {n.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a class="btn btn--principal cabecera__accion" href={accion.href}>{accion.texto}</a>
+  </div>
+</header>
+
+<style>
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--papel) 94%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--piedra);
+  }
+  .cabecera__fila {
+    display: flex;
+    align-items: center;
+    gap: 12px 28px;
+    flex-wrap: wrap;
+    padding-block: 12px;
+  }
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--carbon);
+    text-decoration: none;
+    margin-right: auto;
+    min-height: 48px;
+  }
+  .marca__simbolo {
+    color: var(--oliva);
+    flex: none;
+  }
+  .marca__nombre {
+    display: block;
+    font: 600 1.5rem/1 var(--serif);
+    letter-spacing: -0.015em;
+  }
+  .marca__descriptor {
+    display: block;
+    margin-top: 5px;
+    font: 500 0.56rem/1 var(--mono);
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  .nav ul {
+    display: flex;
+    gap: 4px 22px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav li {
+    margin: 0;
+  }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--carbon);
+    font-size: 1rem;
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+  }
+  .nav a:hover,
+  .nav a[aria-current="page"] {
+    border-bottom-color: var(--oliva);
+  }
+
+  /* Móvil y tableta: la navegación sigue visible, en una fila propia desplazable. */
+  @media (max-width: 1040px) {
+    .nav {
+      order: 3;
+      flex-basis: 100%;
+      margin-inline: calc(var(--margen) * -1);
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-top: 1px solid var(--piedra);
+      mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    }
+    .nav ul {
+      padding-inline: var(--margen) 40px;
+      width: max-content;
+    }
+    .cabecera__fila {
+      padding-bottom: 0;
+    }
+  }
+  @media (max-width: 520px) {
+    .marca__descriptor {
+      display: none;
+    }
+    .marca {
+      gap: 9px;
+    }
+    .marca :global(.marca__simbolo) {
+      width: 32px;
+      height: 32px;
+    }
+    .marca__nombre {
+      font-size: 1.25rem;
+      white-space: nowrap;
+    }
+    .cabecera__fila {
+      gap: 8px 10px;
+    }
+    .cabecera__accion {
+      padding-inline: 14px;
+      min-height: 44px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+  }
+</style>

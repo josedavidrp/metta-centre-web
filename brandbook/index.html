@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metta Centre · Brandbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --carbon:#393938; --oliva:#4f513a; --oliva-hover:#3d3f2c;
+  --papel:#f6f4ee; --blanco:#ffffff; --piedra:#e8e4d9;
+  --gris:#66665f; --lavanda:#9d9bcc; --lavanda-clara:#b1b1d8;
+  --niebla:#ededf7; --lavanda-prof:#56538f; --error:#9b3524;
+  --serif:"Fraunces",Georgia,serif; --sans:"Mulish",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --radio:10px; --medida:68ch;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--carbon);font:400 18px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--oliva);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0 0 1em;max-width:var(--medida)}
+.eti{font:500 12.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav.indice{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--papel) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--piedra)}
+nav.indice .wrap{display:flex;gap:22px;overflow-x:auto;padding-block:14px;scrollbar-width:none}
+nav.indice a{font:500 12.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--gris);white-space:nowrap}
+nav.indice a:hover{color:var(--carbon)}
+header.portada{padding:88px 0 72px;position:relative;overflow:hidden}
+header.portada h1{font-size:clamp(44px,8vw,104px);max-width:11ch;margin:22px 0 28px}
+header.portada p{font-size:21px;color:var(--gris);max-width:52ch}
+.ondas{position:absolute;right:-180px;top:-120px;width:720px;height:720px;color:var(--oliva);opacity:.5;pointer-events:none}
+.ondas circle{fill:none;stroke:currentColor;transform-origin:center;animation:respira 9s ease-in-out infinite}
+.ondas circle:nth-child(2){animation-delay:.5s}.ondas circle:nth-child(3){animation-delay:1s}.ondas circle:nth-child(4){animation-delay:1.5s}
+@keyframes respira{0%,100%{transform:scale(.97)}50%{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.ondas circle{animation:none}html{scroll-behavior:auto}}
+section{padding:72px 0;border-top:1px solid var(--piedra)}
+section>.wrap>h2{font-size:clamp(32px,4.4vw,52px);margin:14px 0 20px}
+section>.wrap>p.entrada{font-size:20px;color:var(--gris);margin-bottom:36px}
+h3{font-size:24px;margin:36px 0 12px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.caja{background:var(--blanco);border:1px solid var(--piedra);border-radius:var(--radio);padding:24px}
+.caja h3{margin-top:0;font-size:21px}
+.caja p:last-child{margin-bottom:0}
+.nota{font-size:15px;color:var(--gris)}
+.origen{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:99px;border:1px solid var(--piedra);color:var(--gris);margin-bottom:10px}
+.origen.h{background:var(--niebla);border-color:transparent;color:var(--lavanda-prof)}
+.origen.n{background:var(--oliva);border-color:transparent;color:#fff}
+/* logo */
+.logo-lienzo{display:grid;place-items:center;min-height:230px;border-radius:var(--radio);padding:32px;border:1px solid var(--piedra)}
+.logo-lienzo img{max-width:min(440px,100%)}
+.logo-lienzo.oscuro{background:var(--carbon);border-color:var(--carbon);color:var(--papel)}
+.logo-lienzo.oliva{background:var(--oliva);border-color:var(--oliva);color:var(--papel)}
+.logo-lienzo.blanco{background:#fff}
+.lockup{display:flex;align-items:center;gap:18px}
+.lockup svg{width:84px;height:84px;flex:none}
+.lockup svg circle{fill:none;stroke:currentColor}
+.lockup{container-type:normal}
+.lockup svg{width:clamp(52px,7vw,84px);height:auto}
+.lockup b{display:block;font:600 clamp(24px,3.4vw,40px)/1 var(--serif);letter-spacing:-.015em;white-space:nowrap}
+.lockup span{display:block;font:400 clamp(7px,.95vw,11px)/1 var(--mono);letter-spacing:.2em;margin-top:9px;white-space:nowrap}
+.no li{margin-bottom:6px}
+ul{padding-left:1.1em;margin:0 0 1em;max-width:var(--medida)}
+/* color */
+.muestra{border-radius:var(--radio);overflow:hidden;border:1px solid var(--piedra);background:#fff}
+.muestra .c{height:120px;display:flex;align-items:flex-end;padding:12px;font:500 12px/1 var(--mono)}
+.muestra .d{padding:14px 16px 16px}
+.muestra .d b{display:block;font:600 17px/1.2 var(--sans)}
+.muestra .d code{font:400 13px/1.5 var(--mono);color:var(--gris)}
+.muestra .d p{font-size:14.5px;line-height:1.45;margin:8px 0 0;color:var(--gris)}
+table{border-collapse:collapse;width:100%;font-size:16px;background:#fff;border:1px solid var(--piedra);border-radius:var(--radio);overflow:hidden}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--piedra);vertical-align:top}
+th{font:500 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gris);background:var(--papel)}
+tr:last-child td{border-bottom:0}
+td code,p code,li code{font:400 .86em var(--mono);background:var(--piedra);padding:2px 5px;border-radius:4px}
+.tabla-scroll{overflow-x:auto}
+.ok{color:#2f5d3a;font-weight:700}.ko{color:var(--error);font-weight:700}
+/* tipografía */
+.espec{display:grid;grid-template-columns:150px 1fr;gap:8px 24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--piedra)}
+.espec:last-child{border-bottom:0}
+@media(max-width:640px){.espec{grid-template-columns:1fr}}
+/* componentes */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;font:700 16px/1 var(--sans);text-decoration:none;border:1.5px solid var(--oliva);cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease}
+.btn.p{background:var(--oliva);color:#fff}.btn.p:hover{background:var(--oliva-hover)}
+.btn.s{background:transparent;color:var(--oliva)}.btn.s:hover{background:var(--oliva);color:#fff}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--lavanda-prof);outline-offset:3px}
+.fila{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.curso{background:#fff;border:1px solid var(--piedra);border-radius:14px;padding:24px;max-width:440px}
+.curso h3{font-size:25px;margin:10px 0 6px}
+.curso dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0 20px;font-size:16px}
+.curso dt{font:500 12px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.curso dd{margin:0}
+.estado{display:inline-flex;align-items:center;gap:7px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--lavanda-prof);background:var(--niebla);padding:7px 10px;border-radius:99px}
+.estado i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.campo label{display:block;font-weight:700;font-size:16px;margin-bottom:6px}
+.campo small{display:block;color:var(--gris);font-size:14.5px;margin-bottom:6px}
+.campo input{width:100%;max-width:360px;min-height:48px;padding:0 14px;border:1.5px solid #8c8c84;border-radius:8px;font:400 18px var(--sans);background:#fff;color:var(--carbon)}
+.cita{font:400 clamp(22px,2.6vw,30px)/1.3 var(--serif);max-width:26ch;margin:0}
+.cita+cite{display:block;margin-top:12px;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gris);font-style:normal}
+.si-no{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--piedra);border-radius:var(--radio);overflow:hidden;background:#fff}
+.si-no>div{padding:18px 20px;border-bottom:1px solid var(--piedra)}
+.si-no>div:nth-child(odd){border-right:1px solid var(--piedra)}
+.si-no>div:nth-last-child(-n+2){border-bottom:0}
+.si-no .cab{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--papel)}
+@media(max-width:640px){.si-no{grid-template-columns:1fr}.si-no>div:nth-child(odd){border-right:0}.si-no>div:nth-last-child(2){border-bottom:1px solid var(--piedra)}}
+.demo-mov{height:120px;display:grid;place-items:center;background:var(--niebla);border-radius:var(--radio);margin-bottom:14px}
+.pulso{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--lavanda-prof);position:relative}
+.pulso::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid var(--lavanda-prof);animation:onda 3.2s ease-out infinite}
+@keyframes onda{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pulso::after{animation:none}}
+footer{padding:48px 0 72px;border-top:1px solid var(--piedra);color:var(--gris);font-size:15px}
+</style>
+</head>
+<body>
+
+<nav class="indice" aria-label="Secciones"><div class="wrap">
+  <a href="#esencia">Esencia</a><a href="#logo">Logo</a><a href="#color">Color</a><a href="#tipografia">Tipografía</a><a href="#voz">Voz</a><a href="#foto">Fotografía</a><a href="#forma">Forma y movimiento</a><a href="#componentes">Componentes</a><a href="#pendiente">Pendiente</a>
+</div></nav>
+
+<header class="portada"><div class="wrap">
+  <svg class="ondas" viewBox="0 0 720 720" aria-hidden="true"><circle cx="360" cy="360" r="340" stroke-width="5"/><circle cx="360" cy="360" r="262" stroke-width="3.5"/><circle cx="360" cy="360" r="184" stroke-width="2.2"/><circle cx="360" cy="360" r="104" stroke-width="1"/></svg>
+  <span class="eti">Brandbook · v0.1 · diciembre 2026</span>
+  <h1>Metta Centre</h1>
+  <p>Guía de identidad para la nueva web de Metta Centre Valencia, centro de psicología clínica y mindfulness. Recoge lo que la marca ya es —extraído del sitio actual— y lo ordena en un sistema que la web de hoy no tiene.</p>
+</div></header>
+
+<section id="esencia"><div class="wrap">
+  <span class="eti">01 · Esencia</span>
+  <h2>Bondad amorosa, con rigor clínico</h2>
+  <p class="entrada"><em>Metta</em> significa «bondad amorosa» en pali. La web actual no lo explica en ninguna página; la nueva debe decirlo en la primera pantalla.</p>
+  <div class="grid g3">
+    <div class="caja"><span class="origen h">Del sitio actual</span><h3>Qué es</h3><p>Centro valenciano de mindfulness y psicología clínica, fundado en 2015 por Amparo Pérez Das. Cursos MBCT y MSC con itinerario oficial, retiros, grupo de meditación solidario, terapia y peritajes.</p></div>
+    <div class="caja"><span class="origen h">Del sitio actual</span><h3>Para qué existe</h3><p>En palabras de su fundadora: un proyecto «muy personal y auténtico» dedicado a «aliviar el sufrimiento de las personas».</p></div>
+    <div class="caja"><span class="origen n">Propuesta</span><h3>Cómo se nota</h3><p>Calma sin misticismo. Calidez sin infantilizar. Cada afirmación sobre salud lleva detrás una persona con nombre, titulación y evidencia.</p></div>
+  </div>
+  <h3>Atributos de marca</h3>
+  <div class="grid g4">
+    <div class="caja"><h3>Cálida</h3><p class="nota">Tutea, acoge, dice «serás bien recibido/a». Nunca fría ni corporativa.</p></div>
+    <div class="caja"><h3>Rigurosa</h3><p class="nota">Protocolos oficiales, guía NICE, universidades. Nunca «milagrosa».</p></div>
+    <div class="caja"><h3>Serena</h3><p class="nota">Espacio en blanco, ritmo lento, una idea por pantalla. Nunca urgente.</p></div>
+    <div class="caja"><h3>Cercana</h3><p class="nota">Un piso en Benimaclet con timbre y personas reales. Nunca una franquicia.</p></div>
+  </div>
+</div></section>
+
+<section id="logo"><div class="wrap">
+  <span class="eti">02 · Logo</span>
+  <h2>Cuatro ondas y un nombre</h2>
+  <p class="entrada">El logo se conserva tal cual. Símbolo de cuatro anillos concéntricos —la onda que deja una gota, la atención que se expande— junto al nombre en serif y el descriptor en monoespaciada.</p>
+  <div class="grid g2">
+    <div><div class="logo-lienzo blanco"><img src="assets/Logo-Web7.png" alt="Logo actual de Metta Centre: cuatro anillos concéntricos, nombre en serif y descriptor «Psicología clínica y mindfulness»"></div><p class="nota" style="margin-top:10px">Original actual (PNG 1500×324, único archivo disponible).</p></div>
+    <div><div class="logo-lienzo" style="background:var(--papel)"><div class="lockup" style="color:var(--carbon)"><svg viewBox="0 0 84 84" style="color:var(--oliva)" aria-hidden="true"><circle cx="42" cy="42" r="40" stroke-width="2"/><circle cx="42" cy="42" r="31" stroke-width="1.4"/><circle cx="42" cy="42" r="22" stroke-width="1"/><circle cx="42" cy="42" r="12" stroke-width=".5"/></svg><div><b>Metta Centre</b><span>PSICOLOGÍA CLÍNICA Y MINDFULNESS</span></div></div></div><p class="nota" style="margin-top:10px">Reconstrucción vectorial de trabajo: símbolo redibujado en SVG; el nombre está compuesto con Fraunces como aproximación, no con la tipografía original.</p></div>
+    <div class="logo-lienzo oscuro"><div class="lockup"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" stroke-width="2"/><circle cx="42" cy="42" r="31" stroke-width="1.4"/><circle cx="42" cy="42" r="22" stroke-width="1"/><circle cx="42" cy="42" r="12" stroke-width=".5"/></svg><div><b>Metta Centre</b><span>PSICOLOGÍA CLÍNICA Y MINDFULNESS</span></div></div></div>
+    <div class="logo-lienzo oliva"><svg viewBox="0 0 84 84" width="120" height="120" aria-hidden="true" style="color:var(--papel)"><g fill="none" stroke="currentColor"><circle cx="42" cy="42" r="40" stroke-width="2"/><circle cx="42" cy="42" r="31" stroke-width="1.4"/><circle cx="42" cy="42" r="22" stroke-width="1"/><circle cx="42" cy="42" r="12" stroke-width=".5"/></g></svg></div>
+  </div>
+  <div class="grid g2" style="margin-top:28px">
+    <div class="caja"><h3>Versiones</h3><ul>
+      <li><strong>Horizontal completa</strong>: símbolo + nombre + descriptor. Cabecera de escritorio, documentos.</li>
+      <li><strong>Compacta</strong>: símbolo + nombre, sin descriptor. Cabecera móvil (hoy el móvil pierde el símbolo; se recupera).</li>
+      <li><strong>Símbolo solo</strong>: favicon, avatar de redes, marca de agua, estados de carga.</li>
+      <li><strong>Negativo</strong>: en claro sobre carbón u oliva.</li>
+    </ul></div>
+    <div class="caja"><h3>Reglas</h3><ul class="no">
+      <li>Área de respeto: el radio del anillo exterior, por los cuatro lados.</li>
+      <li>Tamaño mínimo: 140 px de ancho la versión completa; 24 px el símbolo.</li>
+      <li>Por debajo de 32 px el símbolo pasa a tres anillos: el más fino desaparece.</li>
+      <li>No recolorear en lavanda, no rellenar los anillos, no ponerlo sobre fotografía sin velo.</li>
+      <li>El nombre se escribe «Metta Centre» o «Metta Centre Valencia», nunca en mayúsculas sostenidas.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="color"><div class="wrap">
+  <span class="eti">03 · Color</span>
+  <h2>Los colores del logo, por fin en la web</h2>
+  <p class="entrada">Hoy el logo es carbón y oliva, pero la web usa un azul de plantilla en los enlaces y un lavanda suelto en los testimonios. La paleta nueva parte del logo, conserva el lavanda como acento y retira lo que nunca fue marca.</p>
+  <div class="grid g4">
+    <div class="muestra"><div class="c" style="background:#393938;color:#fff">Aa</div><div class="d"><span class="origen h">Logo</span><b>Carbón</b><code>#393938</code><p>Texto, titulares, pie. Sustituye al negro puro.</p></div></div>
+    <div class="muestra"><div class="c" style="background:#4f513a;color:#fff">Aa</div><div class="d"><span class="origen h">Logo</span><b>Oliva</b><code>#4F513A</code><p>Color de acción: botones, enlaces, símbolo.</p></div></div>
+    <div class="muestra"><div class="c" style="background:#f6f4ee;color:#393938">Aa</div><div class="d"><span class="origen n">Nuevo</span><b>Papel</b><code>#F6F4EE</code><p>Fondo general. Blanco cálido que descansa la vista.</p></div></div>
+    <div class="muestra"><div class="c" style="background:#e8e4d9;color:#393938">Aa</div><div class="d"><span class="origen n">Nuevo</span><b>Piedra</b><code>#E8E4D9</code><p>Filetes, bordes, superficies secundarias.</p></div></div>
+    <div class="muestra"><div class="c" style="background:#9d9bcc;color:#393938">Aa</div><div class="d"><span class="origen h">Web actual</span><b>Lavanda</b><code>#9D9BCC</code><p>Sólo decorativo: ondas, ilustración, fondos. Nunca texto.</p></div></div>
+    <div class="muestra"><div class="c" style="background:#ededf7;color:#56538f">Aa</div><div class="d"><span class="origen h">Web actual</span><b>Niebla</b><code>#EDEDF7</code><p>Fondo de bloques destacados y etiquetas de estado.</p></div></div>
+    <div class="muestra"><div class="c" style="background:#56538f;color:#fff">Aa</div><div class="d"><span class="origen n">Nuevo</span><b>Lavanda profunda</b><code>#56538F</code><p>El lavanda cuando tiene que leerse: etiquetas, foco.</p></div></div>
+    <div class="muestra"><div class="c" style="background:#66665f;color:#fff">Aa</div><div class="d"><span class="origen n">Nuevo</span><b>Gris cálido</b><code>#66665F</code><p>Texto secundario y metadatos.</p></div></div>
+  </div>
+
+  <h3>Contraste (WCAG 2.2, calculado)</h3>
+  <div class="tabla-scroll"><table>
+    <tr><th>Combinación</th><th>Ratio</th><th>Texto normal (4,5:1)</th><th>Uso</th></tr>
+    <tr><td>Carbón sobre Papel</td><td>10,5:1</td><td class="ok">AAA</td><td>Cuerpo de texto</td></tr>
+    <tr><td>Blanco sobre Oliva</td><td>8,2:1</td><td class="ok">AAA</td><td>Botón principal</td></tr>
+    <tr><td>Oliva sobre Papel</td><td>7,4:1</td><td class="ok">AAA</td><td>Enlaces, botón secundario</td></tr>
+    <tr><td>Lavanda profunda sobre Niebla</td><td>6,0:1</td><td class="ok">AA</td><td>Etiquetas de estado</td></tr>
+    <tr><td>Gris cálido sobre Papel</td><td>5,3:1</td><td class="ok">AA</td><td>Metadatos</td></tr>
+    <tr><td>Lavanda sobre Papel</td><td>2,4:1</td><td class="ko">No apto</td><td>Sólo decorativo</td></tr>
+  </table></div>
+
+  <h3>Se retira</h3>
+  <div class="tabla-scroll"><table>
+    <tr><th>Color</th><th>Dónde estaba</th><th>Por qué sale</th></tr>
+    <tr><td><code>#2D5C88</code> azul acero</td><td>Enlaces y hover del menú</td><td>Color por defecto personalizado del tema; no aparece en el logo ni en ningún material.</td></tr>
+    <tr><td><code>#A8D144</code> verde lima</td><td>Títulos de tarjetas de retiros</td><td>Color de categoría del plugin de eventos; contraste 1,8:1 sobre blanco.</td></tr>
+    <tr><td><code>#000000</code> negro puro</td><td>Texto y pie</td><td>Se sustituye por Carbón, el gris del propio logo.</td></tr>
+    <tr><td>Teal, púrpura, rojo…</td><td>Más de 170 estilos puestos a mano en artículos y cursos</td><td>No forman sistema. El énfasis se hace con peso, no con color.</td></tr>
+  </table></div>
+  <p class="nota" style="margin-top:14px">Reparto orientativo en una página: 70 % Papel y blanco · 20 % Carbón · 7 % Oliva · 3 % lavandas.</p>
+</div></section>
+
+<section id="tipografia"><div class="wrap">
+  <span class="eti">04 · Tipografía</span>
+  <h2>La voz del logo llega al texto</h2>
+  <p class="entrada">El logo combina una serif cálida con una monoespaciada fina, pero la web actual no usa ninguna de las dos: todo es Muli a un solo peso. El sistema nuevo lleva esas dos voces a los titulares y a las etiquetas, y mantiene Mulish (el nombre actual de Muli) para leer.</p>
+  <div class="caja">
+    <div class="espec"><div><span class="eti">Titulares</span><p class="nota" style="margin-top:8px">Fraunces 500<br>variable, libre</p></div><div style="font:500 clamp(34px,5vw,58px)/1.08 var(--serif);letter-spacing:-.015em">Aprender a responder en vez de reaccionar</div></div>
+    <div class="espec"><div><span class="eti">Texto</span><p class="nota" style="margin-top:8px">Mulish 400 / 700<br>18–20 px, interlínea 1,6</p></div><div><p style="margin:0">El programa MBCT son ocho sesiones semanales y un día de retiro. No hace falta experiencia previa en meditación. Lo imparte Amparo Pérez Das, psicóloga clínica, en grupo reducido, presencial en Benimaclet o en línea.</p></div></div>
+    <div class="espec"><div><span class="eti">Etiquetas</span><p class="nota" style="margin-top:8px">IBM Plex Mono 500<br>12–13 px, versalitas, tracking 0,12 em</p></div><div><span class="eti" style="font-size:14px;color:var(--carbon)">Lunes · 18:30–21:00 · Presencial y online</span></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="caja"><h3>Escala</h3><div class="tabla-scroll"><table style="border:0">
+      <tr><th>Nivel</th><th>Móvil</th><th>Escritorio</th></tr>
+      <tr><td>H1</td><td>38 px</td><td>64 px</td></tr>
+      <tr><td>H2</td><td>29 px</td><td>42 px</td></tr>
+      <tr><td>H3</td><td>23 px</td><td>27 px</td></tr>
+      <tr><td>Entradilla</td><td>20 px</td><td>22 px</td></tr>
+      <tr><td>Texto</td><td>18 px</td><td>19 px</td></tr>
+      <tr><td>Nota</td><td>15 px</td><td>15 px</td></tr>
+    </table></div></div>
+    <div class="caja"><h3>Reglas</h3><ul>
+      <li>Texto base de 18 px: buena parte del público supera los 50 años y lee peor el texto pequeño.</li>
+      <li>Línea de 50 a 75 caracteres; nunca texto a todo el ancho.</li>
+      <li>Titulares en caja normal, sin mayúsculas sostenidas (adiós a «IMPORTANTE:»).</li>
+      <li>Énfasis con negrita real (hoy es negrita simulada por el navegador), nunca con color.</li>
+      <li>La mono sólo para datos cortos: fechas, horarios, estados, pies. Nunca párrafos.</li>
+      <li>Fuentes autoalojadas en WOFF2 con subconjunto latino; sin llamadas a Google Fonts.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="voz"><div class="wrap">
+  <span class="eti">05 · Voz y tono</span>
+  <h2>Hablar como habla Amparo en la sala</h2>
+  <p class="entrada">El tono ya existe y es bueno: cercano, de tú, con respaldo científico. Lo que cambia es el orden —primero la persona, luego el programa— y que las siglas dejan de ir delante.</p>
+  <div class="grid g2" style="margin-bottom:28px">
+    <div class="caja"><p class="cita">«Serás bien recibido/a en nuestro grupo.»</p><cite>Grupo de meditación · web actual</cite></div>
+    <div class="caja"><p class="cita">«Todas las técnicas que utilizo están respaldadas por la evidencia científica.»</p><cite>Psicología clínica · web actual</cite></div>
+  </div>
+  <div class="si-no">
+    <div class="cab">Así sí</div><div class="cab">Así no</div>
+    <div>Curso de mindfulness para prevenir recaídas en depresión (MBCT)</div><div>MBCT: Terapia Cognitiva Basada en Mindfulness</div>
+    <div>Grupo de meditación de los jueves</div><div>Sangha</div>
+    <div>«Si llevas tiempo con ansiedad y no sabes por dónde empezar, podemos verlo juntas en una primera sesión.»</div><div>«Tratamiento de trastornos de ansiedad generalizada, fobias, hipocondría, TOC…»</div>
+    <div>Quedan 4 plazas · Empieza el 22 de febrero</div><div>¡Plazas limitadas! ¡Inscríbete ya!</div>
+    <div>«Te escribimos en 24 horas laborables para confirmar tu plaza y explicarte el pago.»</div><div>«Enviar»</div>
+    <div>Importante: el pago completo se hace antes de empezar.</div><div>IMPORTANTE: ES IMPRESCINDIBLE INGRESAR LA TOTALIDAD…</div>
+  </div>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="caja"><h3>Persona</h3><p class="nota">Tú al lector. «Nosotras/nosotros» para el centro; «yo» sólo en fichas personales. Lenguaje inclusivo sin barras cuando haya alternativa («quienes participan», «el grupo»).</p></div>
+    <div class="caja"><h3>Salud</h3><p class="nota">Nada de promesas de curación. Toda afirmación clínica nombra su fuente. En páginas de psicología, un aviso discreto: en una crisis, 024 o 112.</p></div>
+    <div class="caja"><h3>Vocabulario contemplativo</h3><p class="nota">Metta, sangha, tonglen o bondad amorosa se usan, pero explicados la primera vez. Las citas de maestros acompañan; no sustituyen a la información.</p></div>
+  </div>
+</div></section>
+
+<section id="foto"><div class="wrap">
+  <span class="eti">06 · Fotografía</span>
+  <h2>Personas y lugares que existen</h2>
+  <p class="entrada">La imagen de portada actual es de un banco de fotos, y varias cabeceras también. Los retratos del equipo, en cambio, son propios y tienen un estilo reconocible: blanco y negro, recorte circular. Ése es el camino.</p>
+  <div class="grid g3">
+    <div class="caja"><span class="origen h">Se conserva</span><h3>Retratos en blanco y negro</h3><p class="nota">Recorte circular que rima con el símbolo. Mirada a cámara, luz natural. Se amplía a todo el equipo con el mismo fondo y encuadre.</p></div>
+    <div class="caja"><span class="origen n">Se encarga</span><h3>El espacio real</h3><p class="nota">Sala de práctica, cojines, la entrada con el timbre, la calle. Una sesión de medio día cubre toda la web. Color natural, sin filtros.</p></div>
+    <div class="caja"><span class="origen n">Se encarga</span><h3>Retiros y grupo</h3><p class="nota">Con permiso firmado. Manos, espaldas, planos generales: transmiten sin exponer a nadie. Los testimonios siguen siendo anónimos.</p></div>
+  </div>
+  <div class="caja" style="margin-top:20px"><h3>Evitar</h3><ul>
+    <li>Fotos de banco: piedras apiladas, siluetas en loto al atardecer, velas, manos con luz.</li>
+    <li>Texto incrustado en imágenes y carteles hechos en Canva como cabecera de curso.</li>
+    <li>Velos negros al 75 % sobre foto para poder leer el título: el título va fuera de la imagen.</li>
+    <li>Imágenes sin texto alternativo cuando aportan información.</li>
+  </ul></div>
+</div></section>
+
+<section id="forma"><div class="wrap">
+  <span class="eti">07 · Forma y movimiento</span>
+  <h2>La onda como gesto</h2>
+  <p class="entrada">El símbolo da el lenguaje gráfico: círculos, líneas finas, expansión lenta. El movimiento es poco y siempre tiene motivo.</p>
+  <div class="grid g3">
+    <div class="caja"><div class="demo-mov"><div class="pulso"></div></div><h3>Respiración</h3><p class="nota">Una onda que se expande cada 3–9 s en la portada y junto al reproductor de meditaciones. Único movimiento ambiental permitido.</p></div>
+    <div class="caja"><div class="demo-mov"><a class="btn p" href="#forma">Reservar plaza</a></div><h3>Respuesta</h3><p class="nota">Botones, acordeones y menús responden en 150–250 ms con curva suave. Sin rebotes.</p></div>
+    <div class="caja"><div class="demo-mov"><span class="eti" style="color:var(--lavanda-prof)">Página → Página</span></div><h3>Continuidad</h3><p class="nota">Fundido corto entre páginas (View Transitions). La tarjeta de un curso se convierte en la cabecera de su ficha.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="caja"><h3>Forma</h3><ul>
+      <li>Radio de 10–14 px en tarjetas; botones en píldora. (Hoy todo es rectángulo de 1 px negro.)</li>
+      <li>Filetes de 1 px en Piedra; sin sombras duras.</li>
+      <li>Anillos a gran escala, recortados por el borde, como fondo de secciones.</li>
+      <li>Mucho aire: 72–120 px entre secciones.</li>
+      <li>Iconos de línea fina (1,5 px), un solo juego. Fuera las cuatro fuentes de iconos actuales.</li>
+    </ul></div>
+    <div class="caja"><h3>Movimiento: límites</h3><ul>
+      <li>Nada se mueve solo salvo la respiración. Sin carruseles, sin parallax, sin vídeo ni audio automáticos.</li>
+      <li>Entradas al hacer scroll: sólo opacidad y 8–12 px de desplazamiento, una vez.</li>
+      <li>Con <code>prefers-reduced-motion</code> todo queda estático, incluida la respiración.</li>
+      <li>Ninguna animación retrasa la lectura ni la pulsación.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="componentes"><div class="wrap">
+  <span class="eti">08 · Componentes</span>
+  <h2>La marca aplicada</h2>
+  <p class="entrada">Tres piezas que se repetirán por toda la web, con el sistema ya puesto.</p>
+  <div class="grid g2">
+    <div>
+      <div class="curso">
+        <span class="estado"><i></i>Inscripción abierta</span>
+        <h3>Mindfulness y Autocompasión</h3>
+        <p class="nota" style="margin:0">Programa MSC de 8 semanas</p>
+        <dl><dt>Empieza</dt><dd>Lunes 22 de febrero de 2027</dd><dt>Horario</dt><dd>Lunes, 18:30–21:30</dd><dt>Formato</dt><dd>Presencial con opción en línea</dd><dt>Precio</dt><dd>395 € · 370 € hasta el 12 de febrero</dd><dt>Imparte</dt><dd>Amparo Pérez Das</dd></dl>
+        <div class="fila"><a class="btn p" href="#componentes">Reservar plaza</a><a class="btn s" href="#componentes">Ver el programa</a></div>
+      </div>
+      <p class="nota" style="margin-top:10px">Tarjeta de edición. Datos reales de la web actual.</p>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="caja"><h3>Botones</h3><div class="fila"><a class="btn p" href="#componentes">Pedir cita</a><a class="btn s" href="#componentes">Llamar · 630 173 362</a></div><p class="nota" style="margin-top:14px">Altura mínima de 48 px. Un solo botón principal por pantalla. El texto dice la acción, no «Enviar».</p></div>
+      <div class="caja"><h3>Campo de formulario</h3><div class="campo"><label for="tel">Teléfono</label><small>Sólo para confirmarte la plaza.</small><input id="tel" type="tel" autocomplete="tel" placeholder=""></div><p class="nota" style="margin-top:14px">Etiqueta siempre visible encima, ayuda antes del campo, una columna, foco en Lavanda profunda.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="pendiente"><div class="wrap">
+  <span class="eti">09 · Pendiente de confirmar</span>
+  <h2>Lo que este documento no puede decidir solo</h2>
+  <div class="tabla-scroll"><table>
+    <tr><th>Asunto</th><th>Situación</th><th>Qué hace falta</th></tr>
+    <tr><td>Logo vectorial</td><td>En la web sólo hay PNG; el favicon nace de un original de 67 px y se ve pixelado.</td><td>Pedir al centro el archivo original (AI, SVG o PDF). Si no existe, redibujarlo.</td></tr>
+    <tr><td>Tipografía del logo</td><td>No identificada con certeza desde el PNG. Fraunces e IBM Plex Mono son aproximaciones libres elegidas por parecido.</td><td>Confirmar la familia original; si es de pago, decidir si se licencia para web.</td></tr>
+    <tr><td>Descriptor</td><td>El logo dice «Psicología clínica y mindfulness»; el título del sitio, «Metta Centre Valencia».</td><td>Fijar una forma única del nombre para web, Google y directorios.</td></tr>
+    <tr><td>Fotografía</td><td>Portada y varias cabeceras son de banco de imágenes.</td><td>Sesión de fotos del espacio y retratos homogéneos del equipo.</td></tr>
+    <tr><td>Paleta</td><td>Papel, Piedra, Gris cálido y Lavanda profunda son incorporaciones nuevas.</td><td>Visto bueno del centro antes de construir.</td></tr>
+  </table></div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Fuentes: análisis del sitio mettavalencia.com del 7 de diciembre de 2026 (CSS, HTML y muestreo de píxeles del logo) e investigación de usabilidad recogida en <code>research/ux-research.md</code>. Documento de trabajo para el rediseño; no es material oficial del centro.</p>
+</div></footer>
+
+</body>
+</html>
