@@ -97,7 +97,7 @@ Un proceso terapéutico permite comprender los mecanismos que mantienen la ansie
 
 ## Curso MSC: Mindfulness y Autocompasión en Metta Centre Valencia
 
-En [Metta Centre Valencia](http://mettavalencia.com) acompañamos estos procesos desde una mirada profesional e integrativa. Una de las herramientas más transformadoras es el[**curso oficial MSC (Mindful Self-Compassion)**](/cursos/categorias/programa-msc/), especialmente útil para quienes conviven con los **síntomas de ansiedad**.
+En [Metta Centre Valencia](http://mettavalencia.com) acompañamos estos procesos desde una mirada profesional e integrativa. Una de las herramientas más transformadoras es el [**curso oficial MSC (Mindful Self-Compassion)**](/cursos/categorias/programa-msc/), especialmente útil para quienes conviven con los **síntomas de ansiedad**.
 
 Durante 8 semanas aprenderás cómo relacionarte contigo con más amabilidad, soltando la autoexigencia y la crítica, y descubrirás formas de ofrecerte el mismo cuidado que das a los demás cuando sufren.
 
@@ -107,7 +107,7 @@ Durante 8 semanas aprenderás cómo relacionarte contigo con más amabilidad, so
 - **Modalidad:** presencial y online
 - **Objetivo:** desarrollar calma, conciencia y autocompasión en la vida diaria
 
-Si quieres ampliar información, puedes visitar nuestra web:[**www.mettavalencia.com**](/cursos/categorias/programa-msc/).
+Si quieres ampliar información, puedes visitar nuestra web: [**www.mettavalencia.com**](/cursos/categorias/programa-msc/).
 
 Los **síntomas de ansiedad** pueden aparecer por múltiples causas, pero identificarlos a tiempo permite abordarlos con herramientas eficaces. Con apoyo profesional, prácticas de *mindfulness* y trabajo en autocompasión, es posible recuperar el equilibrio y el bienestar.
 

@@ -8,7 +8,7 @@ temas: []
 portada: "../../assets/blog/2021-08-jjbreis-79.jpg"
 ---
 
-El fin de semana del 16 al 18 de Julio disfrutamos de la primera experiencia de[Aventura Consciente](/cursos/categorias/aventura-consciente/) organizada por *Metta Centre* y *Aicama Aventura*.
+El fin de semana del 16 al 18 de Julio disfrutamos de la primera experiencia de [Aventura Consciente](/cursos/categorias/aventura-consciente/) organizada por *Metta Centre* y *Aicama Aventura*.
 
 Profundizamos en el autoconocimiento y la atención plena a través de actividades en la naturaleza, grupos de reflexión, talleres artesanos, y meditación mindfulness. Una actividad pensada para los espíritus más atrevidos y aventureros.
 

@@ -11,7 +11,7 @@ autor: amparo-perez-das
 
 ¿Alguna vez te has preguntado si deberías ir a un psicólogo o a un psiquiatra? La **diferencia entre psicólogo y psiquiatra** es una de las dudas más frecuentes cuando alguien busca mejorar su salud mental. Aunque ambos profesionales trabajan con la salud psicológica, sus enfoques, formación y métodos de tratamiento no son los mismos. Comprender estas diferencias es clave para saber a quién acudir según la necesidad de cada persona.
 
-En este artículo te explicamos, desde un punto de vista clínico, las principales distinciones entre psicología y psiquiatría, y cómo las integramos en [**Metta Centre**](http://mettavalencia.com)para un abordaje integral de la salud mental.
+En este artículo te explicamos, desde un punto de vista clínico, las principales distinciones entre psicología y psiquiatría, y cómo las integramos en [**Metta Centre**](http://mettavalencia.com) para un abordaje integral de la salud mental.
 
 ## Psicólogo y psiquiatra: definiciones claras
 
@@ -89,4 +89,4 @@ Este modelo BIO-PSICO-SOCIAL permite ofrecer un acompañamiento completo que ati
 
 Como hemos visto, la **diferencia entre psicólogo y psiquiatra** radica principalmente en la formación y el tipo de intervención que cada uno ofrece. Mientras que el psicólogo se centra en la psicoterapia, el psiquiatra aborda los trastornos desde un enfoque médico y farmacológico. En muchos casos, la combinación de ambos es la mejor opción para alcanzar una recuperación completa.
 
-En [**Metta Centre**](http://mettavalencia.com)ponemos a tu disposición un equipo multidisciplinar para acompañarte en tu proceso de transformación personal y cuidado de tu salud mental.
+En [**Metta Centre**](http://mettavalencia.com) ponemos a tu disposición un equipo multidisciplinar para acompañarte en tu proceso de transformación personal y cuidado de tu salud mental.

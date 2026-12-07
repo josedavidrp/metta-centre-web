@@ -68,4 +68,4 @@ Además, ofrecemos **entrenamiento específico en autocompasión** a través del
 
 El enfoque de Metta Centre permite que cada persona avance a su ritmo, desarrollando una relación interna más amable y estable. No se trata de hacerlo perfecto, sino de **volver a ti con respeto y amor cada vez que lo necesites**.
 
-La autocompasión se entrena, se aprende y se consolida con un acompañamiento adecuado. Si quieres profundizar o recibir orientación profesional, en [Metta Centre Valencia](http://mettavalencia.com)encontrarás un espacio de referencia para acompañarte en este proceso.
+La autocompasión se entrena, se aprende y se consolida con un acompañamiento adecuado. Si quieres profundizar o recibir orientación profesional, en [Metta Centre Valencia](http://mettavalencia.com) encontrarás un espacio de referencia para acompañarte en este proceso.

@@ -57,4 +57,4 @@ Puede parecer fácil dar indicaciones y guiar prácticas, pero para que sea efec
 
 Esta es la disciplina más importante y difícil. La maestría se manifiesta cuando el instructor/a es un ejemplo vivo del Mindfulness. Para ello es fundamental una práctica personal sólida, entrenar en entornos de aprendizaje personal y asistencia regular a retiros en silencio.
 
-### Si deseas conocer o profundizar en Mindfulness, te invitamos a apuntarte a nuestros[Cursos de Iniciación](/cursos/categorias/iniciacion-mindfulness/), [MSC](/cursos/categorias/programa-msc/) o [MBCT](/cursos/categorias/programa-mbct/).
+### Si deseas conocer o profundizar en Mindfulness, te invitamos a apuntarte a nuestros [Cursos de Iniciación](/cursos/categorias/iniciacion-mindfulness/), [MSC](/cursos/categorias/programa-msc/) o [MBCT](/cursos/categorias/programa-mbct/).

@@ -28,7 +28,7 @@ Cientos de estudios avalan que el cultivo de emociones positivas como la gratitu
 
 **No se trata tanto de sentirnos mejor como de funcionar mejor.**
 
-El protocolo[MSC, Mindful Self Compassion](/cursos/categorias/programa-msc/), fue desarrollado por los doctores Chris Germer (U. Harvard) y Kristine Neff (U. Texas-Austin). Éste nos enseña a desarrollar consciencia y aceptación de nosotros mismos como experimentadores de lo que acontece.
+El protocolo [MSC, Mindful Self Compassion](/cursos/categorias/programa-msc/), fue desarrollado por los doctores Chris Germer (U. Harvard) y Kristine Neff (U. Texas-Austin). Éste nos enseña a desarrollar consciencia y aceptación de nosotros mismos como experimentadores de lo que acontece.
 
 Esta sencilla práctica del curso MSC puede ayudar a tu mente a aprender a ver el vaso medio lleno. Aún diría más, te va a ayudar a ver que el vaso está medio vacío y medio lleno, ¡a la vez!.
 

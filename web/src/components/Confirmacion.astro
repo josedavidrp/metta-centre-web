@@ -16,7 +16,7 @@ const { title, titular } = Astro.props;
       <h1 tabindex="-1">{titular}</h1>
       <slot />
       <p class="nota">
-        Si te corre prisa, llámanos al <a href={`tel:${sitio.telefonoE164}`}>{sitio.telefono}</a> o escríbenos por
+        Si te corre prisa, llámanos al <a href={`tel:${sitio.telefonoE164}`}>{sitio.telefono}</a> o escríbenos por{" "}
         <a href={sitio.whatsapp} rel="noopener">WhatsApp</a>.
       </p>
       <div class="fila">
