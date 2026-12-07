@@ -55,6 +55,8 @@ const accion = enPsicologia
     gap: 12px 28px;
     flex-wrap: wrap;
     padding-block: 12px;
+    /* Marca, siete enlaces y botón no caben en el ancho del contenido (1120 px): la cabecera es más ancha. */
+    max-width: 1320px;
   }
   .marca {
     display: inline-flex;
@@ -107,8 +109,8 @@ const accion = enPsicologia
     border-bottom-color: var(--oliva);
   }
 
-  /* Móvil y tableta: la navegación sigue visible, en una fila propia desplazable. */
-  @media (max-width: 1040px) {
+  /* Hasta 1279 px no cabe todo en una línea: la navegación sigue visible, en una fila propia desplazable. */
+  @media (max-width: 1279px) {
     .nav {
       order: 3;
       flex-basis: 100%;
